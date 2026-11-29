@@ -1,14 +1,183 @@
-\documentclass{article}
-\usepackage{graphicx} % Required for inserting images
+\documentclass[aspectratio=169,11pt]{beamer}
 
-\title{Economics_VIVA_PPT}
-\author{goutham poloth}
-\date{November 2026}
+\usepackage{graphicx}
+
+\definecolor{Navy}{HTML}{172B44}
+\definecolor{Teal}{HTML}{006A68}
+\definecolor{PaleBlue}{HTML}{EFF5F8}
+\setbeamercolor{normal text}{fg=Navy,bg=white}
+\setbeamercolor{structure}{fg=Teal}
+\setbeamercolor{frametitle}{fg=Navy,bg=PaleBlue}
+\setbeamercolor{framesubtitle}{fg=Teal}
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+% Arguments: relative image path, caption, source. Missing files show a box.
+% Use inside a frame or a column. PNG and PDF both work with pdfLaTeX.
+\newcommand{\slidegraphic}[3]{%
+  \begin{center}
+    \IfFileExists{#1}{%
+      \includegraphics[width=\linewidth,height=.43\textheight,keepaspectratio]{#1}%
+    }{%
+      \colorbox{PaleBlue}{%
+        \parbox[c][.34\textheight][c]{.76\linewidth}{\centering\color{Teal}[Image or chart]}%
+      }%
+    }%
+    \par\smallskip
+    {\small #2\par}
+    {\footnotesize \textit{Source}\enspace #3\par}
+  \end{center}%
+}
+
+\title{[Study title]}
+\subtitle{DA 241o Managerial Economics Viva}
+\author{Team Macro Matrix\texorpdfstring{\\[.35em]\small
+  [Presenter 1] \enspace [Presenter 2] \enspace [Presenter 3] \enspace [Presenter 4]}{}}
+\date{[Presentation date]}
 
 \begin{document}
 
-\maketitle
+% The four speaker slots include the shared opening and close.
+% Budget 20 minutes total (4--6 per speaker), then 10 minutes for the viva.
+\begin{frame}[plain,noframenumbering]
+  \titlepage
+\end{frame}
 
-\section{Introduction}
+% Speaker 1 opens. Keep setup and literature to this shared slide.
+\section{Study setup}
+\begin{frame}{Study setup}
+  \begin{itemize}
+    \item {[Research question and motivation]}
+    \item {[Market and scope]}
+    \item {[Brief literature context and economic lens]}
+  \end{itemize}
+\end{frame}
+
+\section{Objective 1}
+\begin{frame}{Data and method}
+  \framesubtitle{Objective 1 \enspace [Presenter name]}
+  \begin{itemize}
+    \item {[Objective or question]}
+    \item {[Data and measures]}
+    \item {[Method]}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Evidence and results}
+  \framesubtitle{Objective 1}
+  \slidegraphic{figures/objective-1.pdf}{[Figure caption]}{[Data or image source]}
+  \begin{itemize}
+    \item {[Result and how it addresses the objective]}
+  \end{itemize}
+\end{frame}
+
+% Speaker 2
+\section{Objective 2}
+\begin{frame}{Data and method}
+  \framesubtitle{Objective 2 \enspace [Presenter name]}
+  \begin{itemize}
+    \item {[Objective or question]}
+    \item {[Data and measures]}
+    \item {[Method]}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Evidence and results}
+  \framesubtitle{Objective 2}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.47\textwidth}
+      \begin{block}{Evidence}
+        [Comparison or observation]
+      \end{block}
+    \end{column}
+    \begin{column}{.47\textwidth}
+      \begin{block}{Interpretation}
+        [Result and how it addresses the objective]
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Speaker 3
+\section{Objective 3}
+\begin{frame}{Data and method}
+  \framesubtitle{Objective 3 \enspace [Presenter name]}
+  \begin{itemize}
+    \item {[Objective or question]}
+    \item {[Data and measures]}
+    \item {[Method]}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Evidence and results}
+  \framesubtitle{Objective 3}
+  \begin{center}
+    \begin{tabular}{@{}lll@{}}
+      \textbf{[Measure]} & \textbf{[Group or period A]} & \textbf{[Group or period B]} \\
+      \hline
+      {[Measure 1]} & [Value] & [Value] \\
+      {[Measure 2]} & [Value] & [Value] \\
+    \end{tabular}
+    \par\smallskip
+    {\footnotesize \textit{Source}\enspace [Data source]\par}
+  \end{center}
+  \begin{itemize}
+    \item {[Result and how it addresses the objective]}
+  \end{itemize}
+\end{frame}
+
+% Speaker 4 presents Objective 4 and closes.
+\section{Objective 4}
+\begin{frame}{Data and method}
+  \framesubtitle{Objective 4 \enspace [Presenter name]}
+  \begin{itemize}
+    \item {[Objective or question]}
+    \item {[Data and measures]}
+    \item {[Method]}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Evidence and results}
+  \framesubtitle{Objective 4}
+  \begin{itemize}
+    \item {[Key evidence]}
+    \item {[Result and how it addresses the objective]}
+  \end{itemize}
+\end{frame}
+
+\section{Discussion and conclusion}
+\begin{frame}{Discussion and conclusion}
+  \begin{itemize}
+    \item {[Answer to the research question]}
+    \item {[Economic interpretation across objectives]}
+    \item {[Implication and main limitation]}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Sources}
+  \begin{itemize}
+    \item {[Data sources]}
+    \item {[Literature and other references]}
+  \end{itemize}
+\end{frame}
+
+\renewcommand{\appendixname}{Appendix}
+\appendix
+\setbeamertemplate{footline}{}
+\section{Viva}
+\begin{frame}[plain,noframenumbering]
+  \centering
+  {\LARGE\bfseries Viva and Q\&A\par}
+\end{frame}
+
+% Duplicate this frame for supplementary evidence, methods, or checks.
+\begin{frame}[noframenumbering]{Backup}
+  \framesubtitle{[Supporting material title]}
+  \begin{itemize}
+    \item {[Additional figure, table, or method detail]}
+  \end{itemize}
+\end{frame}
 
 \end{document}
