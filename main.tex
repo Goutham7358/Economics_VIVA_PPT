@@ -1,6 +1,6 @@
 \documentclass[aspectratio=169,11pt]{beamer}
-
-\usepackage{graphicx}
+\usepackage{graphicx,booktabs,tabularx,array}
+\renewcommand{\arraystretch}{1.12}
 
 \definecolor{Navy}{HTML}{172B44}
 \definecolor{Teal}{HTML}{006A68}
@@ -8,176 +8,401 @@
 \setbeamercolor{normal text}{fg=Navy,bg=white}
 \setbeamercolor{structure}{fg=Teal}
 \setbeamercolor{frametitle}{fg=Navy,bg=PaleBlue}
-\setbeamercolor{framesubtitle}{fg=Teal}
-\setbeamerfont{title}{size=\LARGE,series=\bfseries}
 \setbeamerfont{frametitle}{series=\bfseries}
 \setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize item}[triangle]
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\newcommand{\numberlabel}{\insertframenumber}
+\setbeamertemplate{footline}{\hfill{\color{Teal}\scriptsize\numberlabel}\hspace{3mm}\vspace{1mm}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\src}[1]{\par\smallskip{\scriptsize\color{Teal}#1\par}}
+\newcommand{\web}[2]{\href{#1}{\textcolor{Teal}{\underline{#2}}}}
+\newcommand{\figurewide}[2]{%
+  {\centering\includegraphics[width=\linewidth,height=#2,keepaspectratio]{figures/#1}\par}}
+\newcounter{backup}
+\newcommand{\backupslide}{\stepcounter{backup}\renewcommand{\numberlabel}{B\arabic{backup}}}
 
-% Arguments: relative image path, caption, source. Missing files show a box.
-% Use inside a frame or a column. PNG and PDF both work with pdfLaTeX.
-\newcommand{\slidegraphic}[3]{%
-  \begin{center}
-    \IfFileExists{#1}{%
-      \includegraphics[width=\linewidth,height=.43\textheight,keepaspectratio]{#1}%
-    }{%
-      \colorbox{PaleBlue}{%
-        \parbox[c][.34\textheight][c]{.76\linewidth}{\centering\color{Teal}[Image or chart]}%
-      }%
-    }%
-    \par\smallskip
-    {\small #2\par}
-    {\footnotesize \textit{Source}\enspace #3\par}
-  \end{center}%
-}
-
-\title{[Study title]}
-\subtitle{DA 241o Managerial Economics Viva}
-\author{Team Macro Matrix\texorpdfstring{\\[.35em]\small
-  [Presenter 1] \enspace [Presenter 2] \enspace [Presenter 3] \enspace [Presenter 4]}{}}
-\date{[Presentation date]}
-
+\title{From Fragmentation to Duopoly}
+\subtitle{Market concentration and consolidation in Indian domestic aviation, 2015--2026}
+\author{Team 8 \enspace Macro Matrix\\[.4em]\small Goutham P, Meena Chidambaram, Sowmya K and Sweta Behera}
+\institute{DA 241o Managerial Economics \enspace Indian Institute of Science}
+\date{}
 \begin{document}
 
-% The four speaker slots include the shared opening and close.
-% Budget 20 minutes total (4--6 per speaker), then 10 minutes for the viva.
-\begin{frame}[plain,noframenumbering]
+% Sowmya K, slides 1--4
+\begin{frame}
   \titlepage
 \end{frame}
 
-% Speaker 1 opens. Keep setup and literature to this shared slide.
-\section{Study setup}
-\begin{frame}{Study setup}
+\begin{frame}{How did consolidation change domestic aviation?}
+\small
+How did exits, acquisitions and mergers reshape passenger concentration in India once common ownership is taken into account?
+\medskip
+
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Objective} & \textbf{What we look at} \\
+\midrule
+O1 & Changes in concentration around major events \\
+O2 & Who gained passengers and capacity after airline exits \\
+O3 & Whether entrants reached and sustained national scale \\
+O4 & Competition on busy airport pairs and spare capacity during disruptions \\
+\bottomrule
+\end{tabularx}
+\src{Term paper §§1--3. National sample covers scheduled domestic passengers.}
+\end{frame}
+
+\begin{frame}{The two leading groups carried 91.3\% by July 2026}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.70\textwidth}
+  \figurewide{o4_national_cr2_share_gap.pdf}{.68\textheight}
+\end{column}
+\begin{column}{.28\textwidth}
+  \small
+  \textbf{CR2} adds the shares of the two largest groups. It rose from 60.7\% in January 2015.
+
+  \medskip
+  \textbf{HHI} sums squared market shares. We compute it by brand and ownership group, with a separate partial-ownership adjustment.
+\end{column}
+\end{columns}
+\src{DGCA monthly traffic via Kubicek. Term paper Figure 1 and Appendix B.1.}
+\end{frame}
+
+\begin{frame}{O1 \enspace Concentration around four events}
+\small
+\begin{tabularx}{\linewidth}{@{}Yr@{}}
+\toprule
+\textbf{Event in the regression} & \textbf{Estimated ownership HHI step} \\
+\midrule
+Jet Airways exit, 2019 & $+312$ points \\
+Tata acquisition of Air India, 2022 & $+900$ points \\
+Go First exit, 2023 & $+640$ points \\
+Tata airline legal mergers, 2024 & $+137$ points \\
+\bottomrule
+\end{tabularx}
+\medskip
+\begin{itemize}
+\item \textbf{H1} Supported for the exits and acquisition. Weaker evidence for the legal mergers.
+\item \textbf{H2} Partially supported. Partial stakes added 22.9 HHI points on average before 2022.
+\end{itemize}
+\src{Fits control for trend, seasonality and the COVID period. Term paper Tables 4--6 and 18.}
+\end{frame}
+
+% Meena Chidambaram, slides 5--6
+\begin{frame}{O2 \enspace How we measure who gained after each exit}
+\figurewide{o2_exit_share_paths.png}{.62\textheight}
+\small
+\begin{itemize}
+\item Compare each group's average passenger and seat-kilometre shares before and after exit.
+\item \textbf{Absorption} is the share gain divided by the exiting airline's average pre-exit share.
+\end{itemize}
+\src{DGCA monthly traffic via Kubicek. Term paper Figure 2 and Appendix B.2.}
+\end{frame}
+
+\begin{frame}{O2 \enspace IndiGo led passenger absorption after both exits}
+\small
+\begin{tabularx}{\linewidth}{@{}Yll@{}}
+\toprule
+\textbf{Measure} & \textbf{Jet Airways} & \textbf{Go First} \\
+\midrule
+Largest passenger absorption & IndiGo 37.7\% & IndiGo 66.0\% \\
+Largest capacity absorption & SpiceJet 30.4\% & IndiGo 66.0\% \\
+IndiGo's contribution to net passenger HHI rise & 473 of 444 points & 632 of 690 points \\
+\bottomrule
+\end{tabularx}
+\medskip
+\begin{itemize}
+\item \textbf{H3} Partially supported. The capacity leader differed after Jet's exit.
+\item \textbf{H4} Supported. IndiGo contributed over half the net HHI rise after each exit.
+\end{itemize}
+\src{Capacity shares use available seat-kilometres. Term paper Tables 7--8 and 18.}
+\end{frame}
+
+% Sweta Behera, slides 7--8
+\begin{frame}{O3 \enspace Which entrants built a sustained presence?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.54\textwidth}
+  \figurewide{fig_o3_age.png}{.77\textheight}
+\end{column}
+\begin{column}{.43\textwidth}
+  \small
   \begin{itemize}
-    \item {[Research question and motivation]}
-    \item {[Market and scope]}
-    \item {[Brief literature context and economic lens]}
+  \item Follow nine entrants from their first recorded passenger month.
+  \item \textbf{Sustained scale} means at least 1\% national passenger share for 24 consecutive months.
+  \item Compare full-season route schedules and financial records.
   \end{itemize}
+\end{column}
+\end{columns}
+\src{Passenger share is on a log scale. Term paper Figure 6, §3.3 and Table 9.}
 \end{frame}
 
-\section{Objective 1}
-\begin{frame}{Data and method}
-  \framesubtitle{Objective 1 \enspace [Presenter name]}
-  \begin{itemize}
-    \item {[Objective or question]}
-    \item {[Data and measures]}
-    \item {[Method]}
-  \end{itemize}
+\begin{frame}{O3 \enspace Only Vistara and Akasa reached sustained national scale}
+\small
+\begin{tabularx}{\linewidth}{@{}Yll@{}}
+\toprule
+\textbf{Entrant} & \textbf{Peak national share} & \textbf{Outcome by July 2026} \\
+\midrule
+Vistara & 10.44\% & Merged \\
+Akasa Air & 6.36\% & Operating independently \\
+Other seven entrants & All below 1\% & Three operating, four ceased \\
+\bottomrule
+\end{tabularx}
+\medskip
+\begin{itemize}
+\item Regional entrants were the only airline recorded in \textbf{75 of 109} airline--airport-pair records from selected full seasons.
+\item Vistara and Akasa grew revenue and still recorded net losses in the years compared.
+\end{itemize}
+\src{DGCA traffic and approved schedules, ICRA and Ministry financial records. Term paper Tables 9--13.}
 \end{frame}
 
-\begin{frame}{Evidence and results}
-  \framesubtitle{Objective 1}
-  \slidegraphic{figures/objective-1.pdf}{[Figure caption]}{[Data or image source]}
-  \begin{itemize}
-    \item {[Result and how it addresses the objective]}
-  \end{itemize}
+% Goutham P, slides 9--15
+\begin{frame}{O4 \enspace The two leaders were closer on the busiest routes}
+\small
+\textbf{Same focus period} \enspace December 2024 to July 2026
+\medskip
+
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+\textbf{Median} & \textbf{National} & \textbf{Top 20 pairs} & \textbf{Top 10 pairs} \\
+\midrule
+Top two groups' combined share (CR2) & 90.91\% & 89.55\% & 89.37\% \\
+Gap between first and second & 37.35 pp & 11.92 pp & 7.69 pp \\
+\bottomrule
+\end{tabularx}
+\medskip
+\begin{itemize}
+\item \textbf{H5 supported.} IndiGo and Air India Group met all three national criteria in 20 of 20 months.
+\item The same groups ranked top two in all 184 usable top-10 airport-pair months (200 possible).
+\end{itemize}
+\src{National shares use passengers. Airport-pair shares use scheduled flights. Term paper Tables 14 and 16.}
 \end{frame}
 
-% Speaker 2
-\section{Objective 2}
-\begin{frame}{Data and method}
-  \framesubtitle{Objective 2 \enspace [Presenter name]}
-  \begin{itemize}
-    \item {[Objective or question]}
-    \item {[Data and measures]}
-    \item {[Method]}
-  \end{itemize}
+\begin{frame}{O4 \enspace High route concentration and a smaller buffer}
+\small
+\begin{tabularx}{\linewidth}{@{}Yl@{}}
+\toprule
+\textbf{Test} & \textbf{Result} \\
+\midrule
+\textbf{H6} Ownership HHI exceeded 1,800 & 1,143 of 1,150 airport-pair months \\
+\textbf{H7} Rivals' unused capacity relative to IndiGo's traffic & 9.79\% in Dec 2024, 8.19\% in Dec 2025 \\
+\bottomrule
+\end{tabularx}
+\medskip
+\begin{itemize}
+\item Coverage is the 20 busiest sampled airport pairs, April 2019 to September 2026.
+\item Rebooking depends on seats available on the affected routes and dates.
+\end{itemize}
+\src{DGCA scheduled flights, available seat-kilometres and passenger-kilometres. Term paper Tables 15 and 17.}
 \end{frame}
 
-\begin{frame}{Evidence and results}
-  \framesubtitle{Objective 2}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{.47\textwidth}
-      \begin{block}{Evidence}
-        [Comparison or observation]
-      \end{block}
-    \end{column}
-    \begin{column}{.47\textwidth}
-      \begin{block}{Interpretation}
-        [Result and how it addresses the objective]
-      \end{block}
-    \end{column}
-  \end{columns}
+\begin{frame}{What the results say about potential market power}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Course concept} & \textbf{What it helps explain} \\
+\midrule
+Asymmetric oligopoly & Two groups carry most passengers nationally, with IndiGo ahead and a small fringe. \\
+Cournot & With quantity competition and unchanged demand elasticity, higher HHI implies higher market-share-weighted markups in the model. \\
+Stackelberg & A large aircraft order can signal a commitment to future capacity. A test would require the rivals' response. \\
+\bottomrule
+\end{tabularx}
+\medskip
+Our results describe market structure. We lack the fare and cost data needed to measure actual markups.
+\src{Term paper §§6.1 and 8. IndiGo's 2023 order is discussed in §6.1.}
 \end{frame}
 
-% Speaker 3
-\section{Objective 3}
-\begin{frame}{Data and method}
-  \framesubtitle{Objective 3 \enspace [Presenter name]}
-  \begin{itemize}
-    \item {[Objective or question]}
-    \item {[Data and measures]}
-    \item {[Method]}
-  \end{itemize}
+\begin{frame}{What Indian authorities have done}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.22\linewidth}Y@{}}
+\toprule
+\textbf{Area} & \textbf{Measure} \\
+\midrule
+Aircraft leasing & 2025 Aircraft Objects Act gives domestic force to the Cape Town framework. \\
+Regional connectivity & Modified UDAN supports service on underserved routes. \\
+Merger review & CCI obtained minimum-capacity commitments on seven Air India--Vistara domestic overlaps. \\
+Temporary relief & COVID fare bands, Pahalgam fare-cap advice and December 2025 fare ceilings. Fuel-price increase capped at 25\% in April--May 2026. \\
+Fare oversight & DGCA's Tariff Monitoring Unit checks quotes. Bharatiya Vayuyan Niyam, 2026 takes effect on 1 January 2027. \\
+Disruption response & DGCA ordered operational reforms. CCI consulted on IndiGo's proposed slot release and rebooking commitments. \\
+\bottomrule
+\end{tabularx}
+\src{\web{https://www.indiacode.nic.in/bitstream/123456789/21133/1/a2025-17.pdf}{2025 Act}
+\quad\web{https://www.pib.gov.in/PressReleasePage.aspx?PRID=2285420}{UDAN}
+\quad\web{https://www.cci.gov.in/images/caseorders/en/order1695297548.pdf}{CCI order}
+\quad\web{https://sansad.in/getFile/annex/270/AU171_bCw76J.pdf?source=pqars}{Fare caps}
+\quad\web{https://www.sansad.in/getFile/annex/271/AU7_yCVRuY.pdf?source=pqars}{Fuel}
+\quad\web{https://www.pib.gov.in/FactsheetDetails.aspx?Id=151161}{2026 rules}
+\quad\web{https://www.pib.gov.in/PressReleasePage.aspx?PRID=2215709}{DGCA reforms}
+\quad\web{https://www.cci.gov.in/public/images/publicnotices/en/notice-for-website-public-comments1784805162.pdf}{CCI consultation}}
 \end{frame}
 
-\begin{frame}{Evidence and results}
-  \framesubtitle{Objective 3}
-  \begin{center}
-    \begin{tabular}{@{}lll@{}}
-      \textbf{[Measure]} & \textbf{[Group or period A]} & \textbf{[Group or period B]} \\
-      \hline
-      {[Measure 1]} & [Value] & [Value] \\
-      {[Measure 2]} & [Value] & [Value] \\
-    \end{tabular}
-    \par\smallskip
-    {\footnotesize \textit{Source}\enspace [Data source]\par}
-  \end{center}
-  \begin{itemize}
-    \item {[Result and how it addresses the objective]}
-  \end{itemize}
+\begin{frame}{Recommendations that build on existing measures}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}Y@{}}
+\toprule
+\textbf{What is in place} & \textbf{What stakeholders could add} \\
+\midrule
+DGCA fare checks and sales reports & Expand selected fare-bucket reporting to median and upper-end paid fares with ticket counts. Publish actual seats, flights and passengers by airport pair. \\
+CCI capacity commitments & Publish route-level compliance. Assess whether released slots and gates would make independent service feasible where necessary. \\
+Slot monitoring and Modified UDAN & Publish peak-hour use, waivers and compatible times awarded to entrants. Track service and passenger volumes as support tapers. \\
+Disruption plans & Report the share who can be rebooked within 24 hours, using actual seats by route and date. \\
+\bottomrule
+\end{tabularx}
+\src{Term paper §7. Follow-up proposals build on slide 12 and the \web{https://www.civilaviation.gov.in/sites/default/files/migration/moca_003128.pdf}{MoCA slot guidelines}.}
 \end{frame}
 
-% Speaker 4 presents Objective 4 and closes.
-\section{Objective 4}
-\begin{frame}{Data and method}
-  \framesubtitle{Objective 4 \enspace [Presenter name]}
-  \begin{itemize}
-    \item {[Objective or question]}
-    \item {[Data and measures]}
-    \item {[Method]}
-  \end{itemize}
+\begin{frame}{What fare data would help?}
+\begin{center}
+{\Large\bfseries\color{Teal} Rs 2,080 to Rs 56,550\par}
+\small Mumbai--Delhi instant-purchase economy base fares, before taxes and fees
+\end{center}
+\small
+\begin{itemize}
+\item \textbf{Quoted fares} Compare the same route, cabin and booking lead time.
+\item \textbf{Paid fares} Expand DGCA's highest-bucket reporting to show typical fares and ticket counts.
+\end{itemize}
+\src{\web{https://web.archive.org/web/20260716050717id_/https://www.airindia.com/content/dam/air-india/pdfs/tariff/TARIFF-SHEET-AS-ON-01JUL26.pdf}{Air India tariff sheet, 1 July 2026}
+\quad\web{https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/dataReports/aviationDataStatistics/airTransport/domestic/airTraffic/traffic\%20Data\%20Sep\%2026.pdf\#page=11}{DGCA fare-bucket reporting}.}
 \end{frame}
 
-\begin{frame}{Evidence and results}
-  \framesubtitle{Objective 4}
-  \begin{itemize}
-    \item {[Key evidence]}
-    \item {[Result and how it addresses the objective]}
-  \end{itemize}
+\begin{frame}{Conclusion}
+\begin{itemize}
+\item Exits and consolidation moved national aviation towards an \textbf{asymmetric duopoly}.
+\item The leading groups were \textbf{closer on the busiest airport pairs}.
+\item Few entrants sustained national scale. Rivals had a \textbf{smaller aggregate capacity buffer} in December 2025.
+\end{itemize}
+\medskip
+\textbf{Assess competition route by route, and check whether rivals can keep flying.}
+\src{Term paper §9. The study measures concentration and capacity, with fares left for further work.}
 \end{frame}
 
-\section{Discussion and conclusion}
-\begin{frame}{Discussion and conclusion}
-  \begin{itemize}
-    \item {[Answer to the research question]}
-    \item {[Economic interpretation across objectives]}
-    \item {[Implication and main limitation]}
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Sources}
-  \begin{itemize}
-    \item {[Data sources]}
-    \item {[Literature and other references]}
-  \end{itemize}
-\end{frame}
-
-\renewcommand{\appendixname}{Appendix}
 \appendix
-\setbeamertemplate{footline}{}
-\section{Viva}
-\begin{frame}[plain,noframenumbering]
-  \centering
-  {\LARGE\bfseries Viva and Q\&A\par}
+
+\backupslide
+\begin{frame}{Hypotheses and evidence}
+\small
+\begin{tabularx}{\linewidth}{@{}llY@{}}
+\toprule
+ & \textbf{Outcome} & \textbf{Supporting evidence} \\
+\midrule
+H1 & Qualified support & Supported for exits and acquisition. Weaker evidence for legal mergers. \\
+H2 & Partially supported & Small pre-2022 partial-ownership adjustment. \\
+H3 & Partially supported & IndiGo led passengers after both exits. SpiceJet led Jet capacity. \\
+H4 & Supported & IndiGo contributed over half the HHI rise after each exit. \\
+H5 & Supported & All national criteria held in 20 of 20 focus-period months. \\
+H6 & Supported & HHI above 1,800 in 1,143 of 1,150 observations. \\
+H7 & Supported & Capacity ratio fell from 9.79\% to 8.19\%. \\
+\bottomrule
+\end{tabularx}
+\src{Term paper Table 18. O3 has an expected relationship rather than a numbered hypothesis.}
 \end{frame}
 
-% Duplicate this frame for supplementary evidence, methods, or checks.
-\begin{frame}[noframenumbering]{Backup}
-  \framesubtitle{[Supporting material title]}
-  \begin{itemize}
-    \item {[Additional figure, table, or method detail]}
-  \end{itemize}
+\backupslide
+\begin{frame}{How ownership HHI varied across airport pairs}
+\figurewide{o4_route_hhi_heatmap.pdf}{.76\textheight}
+\src{Grey cells mark unavailable airport-pair months. DGCA schedules. Term paper Figure 7.}
+\end{frame}
+
+\backupslide
+\begin{frame}{SpiceJet's fleet and financial strain}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Period} & \textbf{Development} \\
+\midrule
+March 2019 & Grounding took 13 Boeing 737 MAX aircraft out of service. \\
+2020 onward & COVID-19 weakened traffic. Cash constraints and grounded aircraft raised pressure on operations. \\
+September 2026 & Domestic passenger share 0.6\%, down from 3.9\% in January. Cancellation rate 20.29\%, against 1.15\% across the sector. \\
+November 2026 & DGCA notice reported. Board approved a proposed fundraise of up to Rs 5,500 crore, subject to approvals. \\
+\bottomrule
+\end{tabularx}
+\src{\web{https://www.careratings.com/upload/CompanyFiles/PR/202604130443_Spicejet_Limited.pdf}{CARE Ratings}
+\quad\web{https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/dataReports/aviationDataStatistics/airTransport/domestic/airTraffic/traffic\%20Data\%20Sep\%2026.pdf}{DGCA September traffic}
+\quad\web{https://corporate.spicejet.com/Content/pdf/OutcomeofBoardMeeting_18112026.pdf}{Exchange filing}
+\quad\web{https://www.business-standard.com/amp/industry/aviation/dgca-issues-show-cause-notice-to-spicejet-over-flight-cancellations-delays-126112000561_1.html}{PTI on DGCA notice}}
+\end{frame}
+
+\backupslide
+\begin{frame}{Indian fares and aircraft leasing rules over time}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Period} & \textbf{What changed} \\
+\midrule
+1953--1990s & Government approval of fares. Rule 135B required prior approval for changes from 1975. \\
+1994 onward & Liberalisation moved pricing to airlines. Some legacy approval controls continued through 2001. \\
+2008 and 2025 & India joined the Cape Town framework. The 2025 Act gives its aircraft creditor remedies force in Indian law. \\
+January 2027 & The 2026 Niyam replaces the 1937 Rules. Rule 192 covers disclosure and exceptional temporary intervention. \\
+\bottomrule
+\end{tabularx}
+\src{\web{https://sansad.in/getFile/rsnew/Committee_site/Committee_File/ReportFile/20/173/353_2023_8_12.pdf?source=rajyasabha}{Parliament fare history}
+\quad\web{https://www.unidroit.org/instruments/security-interests/aircraft-protocol/states-parties/}{Cape Town}
+\quad\web{https://www.indiacode.nic.in/bitstream/123456789/21133/1/a2025-17.pdf}{2025 Act}
+\quad\web{https://www.pib.gov.in/FactsheetDetails.aspx?Id=151161}{2026 rules}}
+\end{frame}
+
+\backupslide
+\begin{frame}{Why India changed slot allocation in 2007}
+\small
+\begin{enumerate}
+\item AAI generally led seasonal slot allocation before 2007.
+\item The new joint-venture airport operators at Delhi and Mumbai assessed apron and terminal capacity and assigned slots in consultation with AAI.
+\item AAI still assessed runway capacity and provided air traffic services. DGCA approved the schedules.
+\end{enumerate}
+\medskip
+\textbf{Example} \enspace An 8 a.m. departure needs runway capacity, a stand and a compatible arrival slot at the other airport.
+\src{\web{https://www.civilaviation.gov.in/sites/default/files/migration/moca_003128.pdf}{MoCA slot guidelines, Section III}.}
+\end{frame}
+
+\backupslide
+\begin{frame}{Airline competition in India, the US and the EU}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}lYYY@{}}
+\toprule
+ & \textbf{India} & \textbf{US} & \textbf{EU} \\
+\midrule
+Slots & Airport operator appoints the coordinator. & FAA administers slots at airports such as JFK and LaGuardia. & Independent coordinators allocate at congested airports. \\
+Fare data & Fare ranges and DGCA quote checks. & Public ticket sample shows fares paid. & Eurostat tracks fare price trends. \\
+Merger case & Capacity floor on seven Air India--Vistara overlaps. & American--US Airways gave up slots and gates. & Lufthansa--ITA made Linate slots available to easyJet. \\
+\bottomrule
+\end{tabularx}
+\medskip
+For India, stronger allocation review, paid-fare data and usable slots for viable rivals would address three different gaps.
+\src{\web{https://transport.ec.europa.eu/transport-modes/air/airports/slots_en}{EU slots}
+\quad\web{https://www.faa.gov/about/office_org/headquarters_offices/ato/service_units/systemops/perf_analysis/slot_administration/slot_administration_schedule_facilitation/level-3-airports}{FAA}
+\quad\web{https://www.bts.gov/newsroom/first-quarter-od40-data-live}{US fares}
+\quad\web{https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_24_6123/IP_24_6123_EN.pdf}{EU merger remedy}}
+\end{frame}
+
+\backupslide
+\begin{frame}{What happened when a rival entered?}
+\small
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+\textbf{Case} & \textbf{What government changed} & \textbf{Observed result} \\
+\midrule
+Australia, 1990 & Opened a protected two-airline market. & Average nominal fares fell 31.6\% during the first Compass episode. \\
+Newark, 2010 & Merger review led to a 36-slot transfer to Southwest. & Average fares fell 5--27\% year over year on five routes it entered. \\
+Haneda, 1997--98 & Used new runway capacity for entrants. & Incumbents offered discounts up to 40--50\% on two affected routes. \\
+Dublin--London, 1986 & Allowed Ryanair into a two-airline market. & The unrestricted return fare roughly halved. \\
+\bottomrule
+\end{tabularx}
+\medskip
+Different fare measures and time windows. Compass later exited.
+\src{\web{https://www.accc.gov.au/media-release/air-fares-before-and-after-compass}{ACCC}
+\quad\web{https://www.justice.gov/archives/opa/pr/justice-department-files-antitrust-lawsuit-block-uniteds-monopolization-takeoff-and-landing}{US DOJ}
+\quad\web{https://www.mofa.go.jp/j_info/japan/regulate/approach9904.html}{Japanese government}
+\quad\web{https://www.econstor.eu/bitstream/10419/76548/1/cesifo_wp1170.pdf}{Dublin fare study}}
+\end{frame}
+
+\backupslide
+\begin{frame}{Data and supporting material}
+\small
+\begin{itemize}
+\item \textbf{National concentration and exits} \enspace DGCA monthly airline traffic via Kubicek.
+\item \textbf{Routes and entry} \enspace DGCA approved domestic schedules, company and Ministry financial records.
+\item \textbf{Policy} \enspace Ministry of Civil Aviation, Parliament, DGCA and CCI records.
+\item \textbf{Replication} \enspace \web{https://github.com/Goutham7358/Assignment3_Code}{Analysis code and cleaned inputs}, and Appendix B of the term paper.
+\end{itemize}
 \end{frame}
 
 \end{document}
