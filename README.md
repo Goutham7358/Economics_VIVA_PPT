@@ -8,11 +8,8 @@
 
 ## Downloads
 
-- [Slide deck PDF](https://github.com/Goutham7358/Economics_VIVA_PPT/blob/viva-artifacts/artifacts/Macro_Matrix_Viva_Slides.pdf)
-- [Speaker notes PDF](https://github.com/Goutham7358/Economics_VIVA_PPT/blob/viva-artifacts/artifacts/Macro_Matrix_Viva_Speaker_Notes.pdf)
-- [Narrated rehearsal video](https://github.com/Goutham7358/Economics_VIVA_PPT/raw/refs/heads/viva-artifacts/artifacts/Macro_Matrix_Viva_Rehearsal_Revised.mp4). Backup starts at 15:19.
-
-The downloads live on the [viva-artifacts branch](https://github.com/Goutham7358/Economics_VIVA_PPT/tree/viva-artifacts/artifacts). Overleaf syncs the LaTeX project on the main branch.
+- [Slide deck PDF](artifacts/Macro_Matrix_Viva_Slides.pdf)
+- [Speaker notes PDF](artifacts/Macro_Matrix_Viva_Speaker_Notes.pdf)
 
 ## Building in Overleaf
 
