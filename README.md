@@ -2,9 +2,9 @@
 
 **From Fragmentation to Duopoly** presents Team 8’s study of Indian domestic aviation from 2015 to 2026.
 
-- [Slides](main.tex) contains 15 main slides, followed by eight backup slides for questions.
+- [Slides](main.tex) contains 17 main slides, followed by nine backup slides for questions. Slides 9–12 cover O4. Backup B3 links its raw inputs, prepared CSVs and calculations.
 - [Speaker notes](speaker_notes.tex) has one page per slide, in the same order. Read the **Say aloud** section and use the presenter references for questions.
-- [Figures](figures/) contains the four figures reused from the submitted term paper. Slide captions give the paper figure or table number.
+- [Figures](figures/) contains figures reused from the submitted term paper. Slide captions give the paper figure or table number.
 
 ## Downloads
 
@@ -20,7 +20,7 @@ In Overleaf, use **pdfLaTeX** and select the relevant main document. Select `mai
 | Sowmya K | 1–4 |
 | Meena Chidambaram | 5–6 |
 | Sweta Behera | 7–8 |
-| Goutham P | 9–15 |
+| Goutham P | 9–17 |
 
 The event allows 20 minutes for the main slides and 10 minutes for questions. The backup slides follow the conclusion.
 

@@ -17,6 +17,10 @@
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcommand{\src}[1]{\par\smallskip{\scriptsize\color{Teal}#1\par}}
 \newcommand{\web}[2]{\href{#1}{\textcolor{Teal}{\underline{#2}}}}
+\newcommand{\oFourFile}[2]{%
+  \web{https://github.com/Goutham7358/Assignment3_Code/blob/f0be3a2db4c17fff45cb1fcf840d4652305f5265/#1}{#2}}
+\newcommand{\oFourUpstream}[2]{%
+  \web{https://github.com/mkubicek/india-aviation-stats/blob/16770ac59dae61ce7b80fd8bd67dd7f4cef280a6/data/processed/#1}{#2}}
 \newcommand{\figurewide}[2]{%
   {\centering\includegraphics[width=\linewidth,height=#2,keepaspectratio]{figures/#1}\par}}
 \newcounter{backup}
@@ -46,26 +50,20 @@ How did exits, acquisitions and mergers reshape passenger concentration in India
 O1 & Changes in concentration around major events \\
 O2 & Who gained passengers and capacity after airline exits \\
 O3 & Whether entrants reached and sustained national scale \\
-O4 & Competition on busy airport pairs and spare capacity during disruptions \\
+O4 & Concentration and disruption resilience \\
 \bottomrule
 \end{tabularx}
 \src{Term paper §§1--3. National sample covers scheduled domestic passengers.}
 \end{frame}
 
-\begin{frame}{The two leading groups carried 91.3\% by July 2026}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.70\textwidth}
-  \figurewide{o4_national_cr2_share_gap.pdf}{.68\textheight}
-\end{column}
-\begin{column}{.28\textwidth}
-  \small
-  \textbf{CR2} adds the shares of the two largest groups. It rose from 60.7\% in January 2015.
-
-  \medskip
-  \textbf{HHI} sums squared market shares. We compute it by brand and ownership group, with a separate partial-ownership adjustment.
-\end{column}
-\end{columns}
-\src{DGCA monthly traffic via Kubicek. Term paper Figure 1 and Appendix B.1.}
+\begin{frame}{National concentration rose across the HHI measures}
+\figurewide{o1_national_hhi.pdf}{.60\textheight}
+\small
+\begin{itemize}
+\item \textbf{HHI} adds squared market shares. \textbf{CR2} adds the two largest shares.
+\item We compare brands, ownership groups and an index that accounts for partial stakes.
+\end{itemize}
+\src{DGCA monthly traffic via Kubicek. Term paper Figure 4 and Appendix B.1.}
 \end{frame}
 
 \begin{frame}{O1 \enspace Concentration around four events}
@@ -155,44 +153,91 @@ Other seven entrants & All below 1\% & Three operating, four ceased \\
 \src{DGCA traffic and approved schedules, ICRA and Ministry financial records. Term paper Tables 9--13.}
 \end{frame}
 
-% Goutham P, slides 9--15
-\begin{frame}{O4 \enspace The two leaders were closer on the busiest routes}
+% Goutham P, slides 9--17
+\begin{frame}{O4 \enspace Research objective, data and method}
 \small
-\textbf{Same focus period} \enspace December 2024 to July 2026
+\textbf{Research objective} \enspace Evaluate whether IndiGo and Air India Group form an asymmetric duopoly using CR2, HHI, share gap and fringe share nationally and on the 20 busiest airport pairs with usable data. Assess resilience using IndiGo's share of route flights and rivals' spare capacity.
 \medskip
 
-\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.28\linewidth}Y@{}}
 \toprule
-\textbf{Median} & \textbf{National} & \textbf{Top 20 pairs} & \textbf{Top 10 pairs} \\
+\textbf{Data} & \textbf{Preparation and analysis} \\
 \midrule
-Top two groups' combined share (CR2) & 90.91\% & 89.55\% & 89.37\% \\
-Gap between first and second & 37.35 pp & 11.92 pp & 7.69 pp \\
+DGCA monthly traffic via Kubicek\newline Jan 2015--Jul 2026 & Keep scheduled domestic records with positive passenger counts. Apply monthly ownership groups and calculate concentration from passenger shares. \\
+DGCA schedule PDFs and 2025 city-pair passengers & Rank pairs by 2025 passengers. Extract schedules, expand operating dates, remove duplicates, pool both directions and screen coverage. Calculate shares from flight counts. \\
+DGCA capacity from the monthly traffic file & Validate ASK and RPK. Compare rivals' unused seat-km relative to IndiGo's passenger-km in December 2024 and 2025. \\
 \bottomrule
 \end{tabularx}
-\medskip
-\begin{itemize}
-\item \textbf{H5 supported.} IndiGo and Air India Group met all three national criteria in 20 of 20 months.
-\item The same groups ranked top two in all 184 usable top-10 airport-pair months (200 possible).
-\end{itemize}
-\src{National shares use passengers. Airport-pair shares use scheduled flights. Term paper Tables 14 and 16.}
+\src{Term paper §§1.3 and 3.3, and Appendix B.4. Raw sources, processed files and formulas are in backup B3.}
 \end{frame}
 
-\begin{frame}{O4 \enspace High route concentration and a smaller buffer}
+\begin{frame}{O4 \enspace H5 and the national comparison}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.50\textwidth}
+  \figurewide{o4_national_cr2_share_gap.pdf}{.65\textheight}
+\end{column}
+\begin{column}{.48\textwidth}
+  \footnotesize
+  \textbf{H5} \enspace Every month from Dec 2024 to Jul 2026, IndiGo and Air India Group are the top two, CR2 is at least 80\%, and the gap exceeds 20 percentage points.
+
+  \smallskip
+  \textbf{Supported} \enspace All three held in \textbf{20 of 20 months}.
+
+  \par\smallskip
+  \textbf{Focus-period medians}\par
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+  \toprule
+  \textbf{Sample} & \textbf{CR2} & \textbf{Gap (pp)} & \textbf{Fringe} \\
+  \midrule
+  National & 90.91\% & 37.35 & 9.09\% \\
+  Top 20 pairs & 89.55\% & 11.92 & 10.45\% \\
+  Top 10 pairs & 89.37\% & 7.69 & 10.63\% \\
+  \bottomrule
+  \end{tabularx}
+\end{column}
+\end{columns}
+\src{National shares use passengers. Route shares use scheduled flights. Term paper Figure 1 and Tables 14 and 16.}
+\end{frame}
+
+\begin{frame}{O4 \enspace H6 and route-level concentration}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.60\textwidth}
+  \figurewide{o4_route_coverage_hhi.pdf}{.68\textheight}
+\end{column}
+\begin{column}{.38\textwidth}
+  \small
+  \textbf{H6} \enspace Ownership HHI based on scheduled-flight shares exceeds 1,800 in more than half the usable airport-pair months.
+
+  \smallskip
+  \textbf{Supported} \enspace \textbf{1,143 of 1,150} observations (99.39\%).
+
+  \smallskip
+  IndiGo supplied $\geq60\%$ of scheduled flights in 79 observations and was the sole operator in none.
+\end{column}
+\end{columns}
+\src{20 fixed airport pairs, Apr 2019--Sep 2026. Term paper Figure 3 and Table 15. Heat map in B2.}
+\end{frame}
+
+\begin{frame}{O4 \enspace H7 and rivals' capacity buffer}
 \small
-\begin{tabularx}{\linewidth}{@{}Yl@{}}
+\textbf{H7} \enspace Rivals' unused capacity relative to IndiGo's passenger-km is lower in December 2025 than in December 2024.
+\medskip
+
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
 \toprule
-\textbf{Test} & \textbf{Result} \\
+\textbf{Inputs and result} & \textbf{Dec 2024} & \textbf{Dec 2025} \\
 \midrule
-\textbf{H6} Ownership HHI exceeded 1,800 & 1,143 of 1,150 airport-pair months \\
-\textbf{H7} Rivals' unused capacity relative to IndiGo's traffic & 9.79\% in Dec 2024, 8.19\% in Dec 2025 \\
+Rivals' available seat-km (ASK), billion & 6.385 & 6.619 \\
+Rivals' revenue passenger-km (RPK), billion & 5.493 & 5.947 \\
+Rivals' unused capacity (ASK minus RPK), billion & 0.892 & 0.672 \\
+IndiGo's revenue passenger-km, billion & 9.113 & 8.208 \\
+\textbf{Buffer as a share of IndiGo's RPK} & \textbf{9.79\%} & \textbf{8.19\%} \\
 \bottomrule
 \end{tabularx}
-\medskip
-\begin{itemize}
-\item Coverage is the 20 busiest sampled airport pairs, April 2019 to September 2026.
-\item Rebooking depends on seats available on the affected routes and dates.
-\end{itemize}
-\src{DGCA scheduled flights, available seat-kilometres and passenger-kilometres. Term paper Tables 15 and 17.}
+\par\medskip
+\textbf{Supported} \enspace The aggregate buffer fell 1.60 percentage points. Rebooking depends on seats available on the affected routes and dates.
+\src{DGCA monthly traffic via Kubicek, rounded after calculation. Term paper Table 17.}
 \end{frame}
 
 \begin{frame}{What the results say about potential market power}
@@ -247,7 +292,7 @@ Slot monitoring and Modified UDAN & Publish peak-hour use, waivers and compatibl
 Disruption plans & Report the share who can be rebooked within 24 hours, using actual seats by route and date. \\
 \bottomrule
 \end{tabularx}
-\src{Term paper §7. Follow-up proposals build on slide 12 and the \web{https://www.civilaviation.gov.in/sites/default/files/migration/moca_003128.pdf}{MoCA slot guidelines}.}
+\src{Term paper §7. Follow-up proposals build on slide 14 and the \web{https://www.civilaviation.gov.in/sites/default/files/migration/moca_003128.pdf}{MoCA slot guidelines}.}
 \end{frame}
 
 \begin{frame}{What fare data would help?}
@@ -300,6 +345,38 @@ H7 & Supported & Capacity ratio fell from 9.79\% to 8.19\%. \\
 \begin{frame}{How ownership HHI varied across airport pairs}
 \figurewide{o4_route_hhi_heatmap.pdf}{.76\textheight}
 \src{Grey cells mark unavailable airport-pair months. DGCA schedules. Term paper Figure 7.}
+\end{frame}
+
+\backupslide
+\begin{frame}{O4 \enspace Data links, processing and formulas}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+ & \textbf{Exact source inputs} & \textbf{Prepared CSVs} \\
+\midrule
+National and capacity & \oFourFile{data/raw/carrier_monthly.csv}{Study input CSV} and \oFourUpstream{carrier_monthly.csv}{pinned upstream CSV} &
+  \oFourFile{data/processed/national_airline_monthly.csv}{Passenger panel} and \oFourFile{data/processed/capacity_airline_monthly.csv}{ASK/RPK panel} \\
+Airport pairs & \web{https://github.com/Goutham7358/Assignment3_Code/tree/f0be3a2db4c17fff45cb1fcf840d4652305f5265/data/raw/route_schedules}{228 DGCA PDFs}, \oFourFile{data/raw/route_schedule_manifest.json}{original URLs}, \oFourFile{data/raw/domestic_route_monthly.csv}{2025 ranking input} &
+  \oFourFile{data/processed/routes/top20_routes.csv}{Pair ranks}, \oFourFile{data/processed/routes/group_route_monthly.csv}{group flight counts}, \oFourFile{data/processed/routes/route_monthly.csv}{pair-month metrics} \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\textbf{Preparation} \enspace Keep scheduled domestic records with passengers and apply date-specific ownership. For routes, extract PDF rows with Poppler, expand valid weekdays into dates, deduplicate flight-days and pool directions. Apply documented exclusions and keep full months with at least 10 usable pairs.
+
+\smallskip
+\textbf{Pair-month screen} \enspace $\sum_a |D_a-A_a|/\sum_a D_a\leq0.05$, summing airline departures $D_a$ and arrivals $A_a$ at both endpoints.
+
+\smallskip
+\textbf{Concentration} \enspace $s_g=100X_g/\sum_g X_g$, for passengers or scheduled flights.
+\par
+HHI $=\sum_g s_g^2$. CR2 $=s_1+s_2$. Gap $=s_1-s_2$. Fringe $=100-\mathrm{CR2}$.
+
+\smallskip
+\textbf{Capacity buffer} \enspace $100\times\sum_{i\ne\mathrm{IndiGo}}(\mathrm{ASK}_i-\mathrm{RPK}_i)/\mathrm{RPK}_{\mathrm{IndiGo}}$.
+\src{\oFourFile{data/source/README.md}{Preparation scripts}\quad
+\oFourFile{O4/README.md}{O4 analysis and worked CSVs}\quad
+\oFourFile{O4/output/tables/hypothesis_results.csv}{H5--H7 results}. Term paper Appendix B.4.}
 \end{frame}
 
 \backupslide

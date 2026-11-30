@@ -30,11 +30,11 @@ Our question is how exits, acquisitions and mergers changed passenger concentrat
 Two ideas from the literature helped us set this up. O'Brien and Salop separate control from financial ownership. That matters because several brands can belong to one group. The Air Berlin study by Grosche and colleagues looks at how concentration can rise after an exit. We bring these questions together with Indian data and then look at scheduled flights on the busiest airport pairs. Monthly national data give us a passenger measure. The published route schedules give us a measure of flights offered.
 \refnote{Submitted paper, Sections 1--3 and 6.3.}
 
-\talk{3}{Sowmya K}{The two leading groups carried 91.3 percent by July 2026}
-Start with the upper line. CR2 is the combined passenger share of the two biggest groups in each month. It rises from about 61 percent at the start to just over 91 percent in July 2026. The lower line is the gap between the first and second groups. That helps us see whether two leading groups are roughly equal in size. A high combined share can coexist with a wide gap between them.
+\talk{3}{Sowmya K}{National concentration rose across the HHI measures}
+Start with the left panel. HHI is the sum of squared market shares, so a gain by a big firm matters more than the same gain by a small one. We calculate the index for brands, for groups under common control, and with a further adjustment for partial ownership. The thin lines track observed values after accounting for COVID and seasonality. The thick lines show the model's fitted values. Most of the long-run rise shows up in all three series.
 
-We also use the Herfindahl Hirschman Index, or HHI. Square each firm's market share and add the results. That gives larger firms more weight. We calculate it once by airline brand and again by ownership group, and also check how much a separate adjustment for partial stakes adds. The step in January 2022 partly reflects Tata's acquisition of Air India and the way we group the brands. April 2020 is missing from the national series.
-\refnote{Submitted paper, Figure 1 and Appendix B.1.}
+The middle panel shows CR2, the combined share of the two largest firms or groups in each month. The right panel shows how the index changes when we count ownership alongside brands. The January 2022 increase in Ownership HHI partly reflects Tata's acquisition and the way we group the airlines. April 2020 is missing from the national series.
+\refnote{Submitted paper, Figure 4 and Appendix B.1. The O4 national CR2 and gap chart is on slide 10.}
 
 \talk{4}{Sowmya K}{O1 · Concentration around four events}
 We fit the same interrupted time series model separately to Brand HHI, Ownership HHI and the modified HHI. It has a time trend, indicators for the four events, month indicators for seasonality, and an indicator for the COVID period. Each event coefficient estimates a change in the level of the index around that event, given the model. These are estimates of associations. Other changes can happen at the same time.
@@ -77,44 +77,50 @@ Vistara and Akasa both grew their revenues over the years we compared, and both 
 
 There is a simple scale point here. Airlines pay fixed costs such as leases even if seats are empty. With more passengers on the same flights, the fixed cost per passenger falls. Dominating a small route may still leave too little traffic to support a much larger network. This is consistent with Oliveira and Oliveira's distinction between entry and effective competition. Goutham will now compare the national picture with the busiest routes.
 \refnote{Submitted paper, Tables 9--13 and Sections 6.1 and 6.3.3. O3 evaluates an expected relationship.}
-\cue{Aim to reach O4 around 13:55 elapsed.}
+\cue{Aim to reach O4 around 13:00 elapsed.}
 
-\talk{9}{Goutham P}{O4 · The two leaders were closer on the busiest routes}
-We compare the same 20 months, from December 2024 to July 2026. Nationally, IndiGo and Air India Group were the top two throughout. Their combined share was at least 80 percent and the gap exceeded 20 percentage points in every observed month. That supports H5.
+\talk{9}{Goutham P}{O4 · Research objective, data and method}
+O4 asks whether IndiGo and Air India Group form an asymmetric duopoly, nationally and on the busiest airport pairs. We also ask how much individual routes depend on IndiGo and how much spare capacity its rivals have.
 
-On the ten busiest airport pairs, the two groups were also first and second in all 184 usable pair-month observations. The combined share is close to the national number, but look at the second row. The typical gap is about 37 points nationally and about eight points on the top ten pairs. National shares use passengers. Route shares use scheduled flights in both directions.
-\refnote{Submitted paper, Tables 14 and 16. A pair-month is one airport pair observed in one calendar month.}
+For the national analysis we start with Kubicek's CSV of DGCA returns, retain scheduled domestic records with passengers, and group brands by ownership each month. For the route analysis we rank airport pairs by 2025 passengers. We extract DGCA schedule rows, expand service weekdays into dates, remove duplicate flights, pool both directions, and screen for usable coverage. This gives scheduled-flight shares, while the national shares use passengers. For the capacity check, we use the seat and passenger kilometres in the same national source.
+\refnote{Submitted paper, Sections 1.3 and 3.3, Appendix B.4. Source links and formulas are on B3.}
 
-\talk{10}{Goutham P}{O4 · High route concentration and a smaller buffer}
-For H6 we use the full schedule sample for the 20 selected airport pairs, from April 2019 to September 2026. HHI exceeded 1,800 in 1,143 of 1,150 observed airport-pair months. That is more than half, which is our criterion for support.
+\talk{10}{Goutham P}{O4 · H5 and the national comparison}
+H5 asks whether these groups lead every month in the focus period, with a combined share of at least 80 percent and a gap above 20 points. All three held in all 20 months. The minimum combined share was 89.13 percent and the minimum gap was 30.01 points.
 
-H7 asks whether rivals' capacity buffer was smaller by the time of the December 2025 disruption. We subtract the rivals' passenger kilometres from their available seat kilometres and divide the result by IndiGo's passenger kilometres. The ratio fell from about 9.8 to 8.2 percent. It gives a rough idea of the scale of unused capacity. Actual rebooking would depend on the routes and dates of the cancellations.
-\refnote{Submitted paper, Tables 15 and 17 and Appendix B.4. This is an aggregate comparison of two months.}
+The table compares the same months. The top two shares add up to about 90 percent nationally and on the busiest pairs. Look at the gap. It was about 37 points nationally and about eight for the top ten pairs. IndiGo and Air India were the top two in all 184 usable observations there, out of 200 possible. The national asymmetry was much less pronounced on those pairs.
+\refnote{Submitted paper, Section 3.4, Figure 1 and Tables 14 and 16. The top 20 had 350 of 400 possible focus-period observations. A CR2 of 80 percent already implies HHI of at least 3,200, so national HHI is not a separate H5 condition.}
 
-\talk{11}{Goutham P}{What the results say about potential market power}
-Cournot gives us a way to think about airlines competing in quantities. Each chooses how much capacity to offer, taking its rivals' quantities as given. With demand elasticity unchanged, higher HHI implies a higher market-share-weighted margin. Here the margin is price minus marginal cost, expressed as a share of price.
+\talk{11}{Goutham P}{O4 · H6 and route-level concentration}
+For H6 we use the full schedule sample, from April 2019 to September 2026. The upper panel shows how many airport pairs we could use in each month. Each observation in the histogram is one airport pair in one month. We square and add the ownership groups' shares of scheduled flights for that observation. HHI was above 1,800 in 1,143 of the 1,150 observations, comfortably above the half required by H6.
 
-Stackelberg adds a timing decision. One firm commits capacity before its rivals choose theirs. IndiGo's order for 500 aircraft illustrates a possible commitment. To test leadership, we would need to see how rivals responded. Our data show concentration and capacity. Estimating actual markups would require fares and marginal costs, and our event estimates describe associations.
+High concentration can still occur with several airlines on a route. IndiGo supplied at least 60 percent in only 79 observations and was never the sole operator in this sample.
+\refnote{Submitted paper, Section 3.4, Figure 3 and Table 15. The heat map on B2 shows changes across individual pairs.}
+
+\talk{12}{Goutham P}{O4 · H7 and rivals' capacity buffer}
+H7 asks whether the rivals' capacity buffer was lower in December 2025. Available seat kilometres measure seats offered times distance. Revenue passenger kilometres measure passengers carried times distance. We subtract the rivals' passenger kilometres from their seat kilometres, then divide the result by IndiGo's passenger kilometres.
+
+Rivals offered more capacity in 2025, and their passenger traffic grew by more. The ratio fell from 9.79 to 8.19 percent, so H7 is supported. This is a rough national measure. An actual rebooking would still require an available seat on the route and date a passenger needed.
+\refnote{Submitted paper, Section 3.4, Table 17 and Appendix B.4. The decline is 1.60 percentage points, calculated before rounding.}
+
+\talk{13}{Goutham P}{What the results say about potential market power}
+In Cournot, airlines choose capacity taking rivals' quantities as given. If demand elasticity is unchanged, higher HHI implies a higher market-share-weighted price-cost margin. In Stackelberg, one firm commits capacity first. IndiGo's 500-aircraft order illustrates a possible commitment. We would need rivals' responses to test that theory, and fares and marginal costs to estimate actual markups.
 \refnote{Submitted paper, Sections 6.1 and 8. Airbus announcement of IndiGo's order is cited in the paper.}
 
-\talk{12}{Goutham P}{What Indian authorities have done}
-The aircraft leasing law can make recovery more predictable for lessors, while Modified UDAN supports regional service. CCI secured minimum capacity on seven domestic merger overlaps. The fare caps on the slide were temporary, and the 25 percent limit covered a fuel price increase. DGCA already checks fare quotes. The new rules cover disclosure and exceptional intervention from January 2027.
+\talk{14}{Goutham P}{What Indian authorities have done}
+The leasing law can make aircraft recovery more predictable. Modified UDAN supports regional routes, and CCI secured minimum capacity on seven merger overlaps. The fare caps were temporary. The 25 percent limit covered fuel price increases. DGCA already checks fare quotes. After the December disruption, it ordered reforms, and CCI consulted on IndiGo's proposed slot release and rebooking commitments.
+\refnote{Aircraft Objects Act 2025, Modified UDAN, Rule 192 of the Bharatiya Vayuyan Niyam, CCI merger order, parliamentary fare and fuel replies, DGCA enforcement announcement and CCI July consultation. Linked on slide 14.}
 
-After the December 2025 disruption, DGCA ordered operational reforms. CCI separately invited comments on IndiGo's proposed slot release and rebooking commitments.
-\refnote{Aircraft Objects Act 2025, Modified UDAN, Rule 192 of the Bharatiya Vayuyan Niyam, CCI merger order, parliamentary fare and fuel replies, DGCA enforcement announcement and CCI July consultation. Linked on slide 12.}
-
-\talk{13}{Goutham P}{Recommendations that build on existing measures}
-We would build on DGCA's existing sales reporting and publish typical paid fares. CCI could report whether agreed route capacity was maintained. Airports already monitor slots. We would publish actual peak-hour use and check if entrants get compatible times at both ends. For Modified UDAN, track whether service continues as support tapers.
-
-For disruptions, build on the proposed drills. Check how many affected passengers can be rebooked within 24 hours using seats on the right routes and dates. That would tell us where the shortfalls are.
+\talk{15}{Goutham P}{Recommendations that build on existing measures}
+We would publish typical paid fares and whether airlines met their route capacity commitments. Publish who uses peak slots and whether entrants get compatible times at both ends. For UDAN, track service after support tapers. For disruptions, report how many passengers can be rebooked within 24 hours, using actual seats on each route and date.
 \refnote{Submitted paper, Section 7. The added steps build on TMU quote checks, CCI capacity commitments, MoCA slot guidelines and Modified UDAN.}
 
-\talk{14}{Goutham P}{What fare data would help?}
-The Mumbai to Delhi tariff sheet lists a very wide range. DGCA already reports the share of seats sold in the highest fare bucket on selected routes. Publishing typical paid fares would let us see how prices change when a rival enters or leaves.
-\refnote{Air India tariff sheet, 1 July 2026, Mumbai to Delhi. DGCA September 2026 domestic traffic report, pp. 11--14. Both are linked on slide 14.}
+\talk{16}{Goutham P}{What fare data would help?}
+This fare range is wide. DGCA already reports the share of tickets in the highest bucket. Typical fares paid would help us study what happens after a rival enters or leaves.
+\refnote{Air India tariff sheet, 1 July 2026, Mumbai to Delhi. DGCA September 2026 domestic traffic report, pp. 11--14. Both are linked on slide 16.}
 
-\talk{15}{Goutham P}{Conclusion}
-Exits and consolidation moved the national market towards an asymmetric duopoly. The two largest groups were closer on the busiest routes, and few new airlines sustained national scale. The capacity comparison suggests a thinner national cushion. We would track whether rivals keep flying, along with the fares passengers pay. Thank you.
+\talk{17}{Goutham P}{Conclusion}
+India moved towards an asymmetric duopoly. The leaders were closer on busy routes, few entrants sustained national scale, and rivals had a thinner capacity buffer. We'll learn more by tracking reliable service and fares paid, route by route. Thank you.
 \refnote{Submitted paper, Section 9. Backup slides follow outside the timed presentation.}
 \cue{Aim to finish around 19:15, with 20:00 as the limit.}
 
@@ -126,33 +132,41 @@ The table puts the outcomes together. H1 had stronger support around exits and t
 Each row is an airport pair with both directions pooled, and each column is a month. A coloured cell shows a calculated HHI from scheduled flight frequencies. Dark colours are lower values within the displayed colour scale. Missing cells are shown separately and are excluded from the calculations. This figure shows how concentration varies by pair and over time. The histogram in the paper answers a different question. It counts how often each concentration range appears when we pool the observations.
 \refnote{Submitted paper, Figures 3 and 7.}
 
-\talk{B3}{Viva backup}{SpiceJet's fleet and financial strain}
+\talk{B3}{Viva backup}{O4 · Data links, processing and formulas}
+The links go to the exact source files and the prepared CSVs used by the O4 code. The carrier CSV contains passengers, available seat kilometres and revenue passenger kilometres. The city-pair CSV determines the fixed 2025 route ranking. The schedule manifest lists the original URLs. We examined 228 archived PDFs, and 92 contributed departures to the retained route sample.
+
+For each route-month we compare arrivals and departures for each airline. The sum of the absolute differences divided by all departures has to be at most five percent. We also require at least ten usable pairs in a month. We exclude the documented TruJet-affected observations and leave missing data blank.
+
+The first formula turns counts into ownership-group shares on a zero to 100 scale. The concentration formulas use those shares, ranked within the month or pair-month. The last formula adds spare seat kilometres across every airline except IndiGo and scales that total by IndiGo's passenger kilometres. The results link gives the hypothesis checks calculated from the prepared inputs.
+\refnote{Submitted paper, Appendices A.4 and B.4. A worked route example is Delhi to Pune in June 2026, with 1,430 scheduled flights and ownership HHI of 3,418.87.}
+
+\talk{B4}{Viva backup}{SpiceJet's fleet and financial strain}
 CARE Ratings traces an early shock to the grounding of 13 Boeing 737 MAX aircraft in 2019. COVID then cut demand. The ratings report also discusses fuel costs, rupee depreciation and the cost of grounded aircraft. September 2026 DGCA data show that SpiceJet's domestic passenger share was down to 0.6 percent and that its cancellation rate exceeded the industry average. The November board filing concerns a proposed fundraise, subject to approvals. For our analysis, SpiceJet gained capacity share after Jet's exit, while its later experience shows how funding and aircraft availability can limit sustained competition.
 \refnote{CARE Ratings, 9 April 2026. DGCA September 2026 traffic data. SpiceJet's 18 November 2026 exchange filing. PTI reporting on the DGCA notice.}
 
-\talk{B4}{Viva backup}{Indian fares and aircraft leasing rules over time}
+\talk{B5}{Viva backup}{Indian fares and aircraft leasing rules over time}
 India once required prior government approval for fare changes. Liberalisation in 1994 shifted most pricing to airlines, with some legacy airline controls continuing through 2001. Under the later Rule 135 framework, airlines generally set fares and DGCA retained oversight. Rule 192 in the new framework covers disclosure and gives the Centre power to act temporarily in extraordinary circumstances.
 
 The leasing reform addresses a separate issue. The Cape Town Convention and Aircraft Protocol set out rights for aircraft financiers. A designated lessor can use the deregistration and export authorisation process to recover an eligible aircraft. That process existed under the old rules. The 2025 Act gives the wider framework a statutory basis. More predictable recovery may reduce leasing risk. We have no measure of how much it changes airline costs.
 \refnote{Parliamentary report on fixing airfares, paragraphs 3--4. Aircraft Objects Act 2025. Bharatiya Vayuyan Niyam, Rules 44--45 and 192.}
 
-\talk{B5}{Viva backup}{Why India changed slot allocation in 2007}
+\talk{B6}{Viva backup}{Why India changed slot allocation in 2007}
 Before the change, AAI generally led seasonal coordination. The Delhi and Mumbai joint ventures had taken over airport operations. In 2007 they were given the allocation role in consultation with AAI, and the model later extended to Hyderabad and Bengaluru. At eight in the morning, an airline needs room on the runway, a stand and enough terminal capacity. The operator assessed the apron and terminal constraints, AAI advised on runway capacity, and DGCA approved the flight schedule. An airline also needs a compatible slot at the other end. This helps explain why applying to fly at a popular time is easier than getting the slot.
 \refnote{MoCA slot allocation guidelines, Section III.}
 
-\talk{B6}{Viva backup}{Airline competition in India, the US and the EU}
+\talk{B7}{Viva backup}{Airline competition in India, the US and the EU}
 At India's fully coordinated airports, the operator appoints the coordinator. In the EU, the coordinator must be independent of any single interested party. The airport can still tell the coordinator how many flights it can handle. At airports such as JFK, the US federal aviation authority administers slots.
 
 The US also publishes sampled ticket fares. That lets us compare what passengers paid, while India's public fare sheets describe declared ranges. For merger cases, Indian minimum capacity commitments protect frequencies. The US American and US Airways settlement and the EU Lufthansa and ITA commitments show how regulators can also give independent rivals access to airport facilities.
 \refnote{MoCA slot guidelines, FAA, European Commission, US ticket survey, CCI Air India--Vistara order.}
 
-\talk{B7}{Viva backup}{What happened when a rival entered?}
+\talk{B8}{Viva backup}{What happened when a rival entered?}
 Australia ended a legally protected duopoly in 1990. Average fares fell sharply while Compass flew and rose after it exited. At Newark, US merger scrutiny opened 36 slots to Southwest. The Justice Department reported lower year-over-year average fares on five routes Southwest entered. This was a before-and-after comparison. At Haneda, Japan used new runway capacity to let Skymark and Air Do fly, and incumbents responded with discounts on selected fares.
 
 Ireland also allowed Ryanair to challenge the Dublin to London duopoly. Later EU reforms made it possible for airlines to compete across member states. Canada's competition bureau estimates that an additional rival is associated with about nine percent lower base fares on the routes it studied. For India, the practical question is whether a credible rival can get the capacity to offer flights that passengers want.
 \refnote{ACCC, US DOJ and Japanese Ministry of Foreign Affairs, linked on the slide. Canadian Competition Bureau, \emph{Cleared for take-off}.}
 
-\talk{B8}{Viva backup}{Data and supporting material}
+\talk{B9}{Viva backup}{Data and supporting material}
 Our national figures use DGCA monthly traffic through Kubicek's dataset. Our route figures use approved domestic flight schedules. For the entry study we also consulted company and Ministry financial records. The new policy material comes from statutory documents, parliamentary answers and orders from the aviation and competition authorities. The code and cleaned data are linked here. The technical appendix of the paper gives worked examples and definitions.
 \refnote{Submitted paper, Appendices A--C and references.}
 
