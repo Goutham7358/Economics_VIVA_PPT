@@ -89,6 +89,80 @@ With that, I'll hand over to Goutham for policy and recommendations.
 
 ---
 
+## Reference notes for questions: where the O2 numbers come from
+
+### Data source (all O2 slides)
+- **Data:** DGCA monthly scheduled domestic airline traffic, January 2015 to July 2026, via the Kubicek (2026) GitHub export (`carrier_monthly.csv`).
+- **Cleaning:** Kubicek already converts DGCA's monthly workbooks into one row per airline, service type and month (3,482 rows). We keep only scheduled domestic rows with positive passengers. That drops 1,773 international or non-scheduled rows and 132 zero-passenger rows, leaving 1,577 airline-months over 138 months. April 2020 (lockdown) has no data and is left out, not set to zero. Nothing is interpolated or overwritten.
+- **Used:** passengers (for passenger shares) and available seat-kilometres, i.e. seats x distance (for capacity shares).
+- **Grouping:** brands are summed into ownership groups each month (e.g. Air India + Air India Express; Vistara and AirAsia India join Air India Group from January 2022).
+- **Code:** `O2/run_analysis.py` in the Assignment3_Code repo. Results are in `exit_share_decomposition.csv` and `tata_consolidation.csv`.
+
+### Exit windows (H3 and H4)
+| Exit | Before | After | Left out |
+|---|---|---|---|
+| Jet Airways | Apr 2018 - Mar 2019 | May 2019 - Feb 2020 | Apr 2019 (exit month); post stops before COVID |
+| Go First | May 2022 - Apr 2023 | Jun 2023 - May 2024 | May 2023 (exit month) |
+
+"Mean share" = the average of the monthly shares in each window, every month weighted equally.
+
+### H3 slide: absorption
+Absorption = 100 x (group's share after - share before) / exiting airline's share before.
+
+| Number on slide | Working |
+|---|---|
+| IndiGo 37.7% (Jet, passengers) | IndiGo 42.78% to 47.99%, gain 5.21. Jet's share 13.82%. 5.21 / 13.82 = 37.7% |
+| SpiceJet 30.4% (Jet, capacity) | SpiceJet 10.996% to 15.172%, gain 4.176. Jet's capacity share 13.722%. 4.176 / 13.722 = 30.4% |
+| IndiGo 28.5% (Jet, capacity) | IndiGo 43.116% to 47.020%, gain 3.904. 3.904 / 13.722 = 28.5% |
+| IndiGo 66.0% (Go First, passengers) | IndiGo 56.56% to 61.89%, gain 5.33. Go First's share 8.08%. 5.33 / 8.08 = 66.0% |
+| IndiGo 66.0% (Go First, capacity) | IndiGo 55.667% to 60.809%, gain 5.143. Go First's capacity share 7.795%. 5.143 / 7.795 = 66.0% |
+
+### H4 slide: HHI contributions
+Each group's contribution = (share after)^2 - (share before)^2. Adding every group's contribution, including the exiting airline, gives the total HHI change.
+
+| Number on slide | Working |
+|---|---|
+| 473 (Jet, passengers) | 47.99^2 - 42.78^2 = 2,303.0 - 1,830.1 = about 473 |
+| 444 total (Jet, passengers) | Sum of all groups. Includes Jet leaving: 0 - 13.82^2 = -191 |
+| 632 (Go First, passengers) | 61.892^2 - 56.561^2 = 3,830.6 - 3,199.1 = 631.5, shown as 632 |
+| 690 total (Go First, passengers) | Sum of all groups. Includes Go First leaving: 0 - 8.08^2 = -65 |
+| 352 / 354 (Jet, capacity) | IndiGo 47.02^2 - 43.12^2 = 352; all groups sum to 354 |
+| 599 / 653 (Go First, capacity) | IndiGo 60.81^2 - 55.67^2 = 599; all groups sum to 653 |
+
+These use the HHI of the average shares in each window, not the average of monthly HHIs.
+
+### H4 slide: effective equal-sized firms
+**Definition:** the number of equal-sized firms that would give the same HHI as the actual market. It turns HHI into an easy count: "the market behaves as if it had N equal competitors."
+
+> Effective firms = 10,000 / HHI
+
+*Example:* 4 airlines with 25% each give HHI = 4 x 25^2 = 2,500, so 10,000 / 2,500 = 4 effective firms. A real market with about 8 airlines, but one at 62% and one at 27%, has an HHI of about 4,600, so it behaves like only about 2.2 equal airlines.
+
+**Why use it:** counting airlines overstates competition, because a 0.5% airline barely competes with a 62% one. Effective firms gives the big airlines more weight.
+
+**In our case:** effective firms = 10,000 / average monthly ownership HHI in each window.
+
+| Exit | Before | After |
+|---|---|---|
+| Jet Airways | 10,000 / 2,440 = 4.1 | 10,000 / 2,870 = 3.5 |
+| Go First | 10,000 / 3,940 = 2.5 | 10,000 / 4,620 = 2.2 |
+
+### Tata consolidation slide
+**Acquisition, January 2022 (ownership HHI)**
+- **Mechanical +334:** December 2021 shares. Air India + Air India Express 8.46%, Vistara 7.72%, AirAsia India 6.28%. Combined: 22.46^2 - (8.46^2 + 7.72^2 + 6.28^2) = 504.5 - 170.6 = about **334**.
+- **Observed +373:** average monthly ownership HHI in Jan-Dec 2022 minus Jan-Dec 2021.
+- **Organic +39:** 373 - 334. **89%** = 333.7 / 373.2 (unrounded values from the output file).
+
+**Mergers, October-November 2024 (brand HHI)**
+- **Mechanical +256:** September 2024 brand shares. Air India 11.14% + Vistara 10.04%: 2 x 11.14 x 10.04 = 223.7. Air India Express 3.97% + AIX Connect 4.11%: 2 x 3.97 x 4.11 = 32.6. Total = **256**.
+- **Observed +493:** average monthly brand HHI in Dec 2024-Nov 2025 minus Oct 2023-Sep 2024.
+- **Organic +237:** 493 - 256. **52%** = 256 / 493.
+- **Why brand HHI here:** these four brands were already one owner from 2022, so the 2024 mergers only change the brand count, not ownership.
+
+**Shortcut if asked:** combining two shares a and b raises HHI by (a + b)^2 - a^2 - b^2 = 2ab.
+
+---
+
 ## Reference notes for questions: new airlines
 
 ### Fixed costs (aircraft leases)
