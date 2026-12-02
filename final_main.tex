@@ -1,0 +1,866 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{graphicx,booktabs,tabularx,array}
+\renewcommand{\arraystretch}{1.12}
+
+\definecolor{Navy}{HTML}{172B44}
+\definecolor{Teal}{HTML}{006A68}
+\definecolor{PaleBlue}{HTML}{EFF5F8}
+\setbeamercolor{normal text}{fg=Navy,bg=white}
+\setbeamercolor{structure}{fg=Teal}
+\setbeamercolor{frametitle}{fg=Navy,bg=PaleBlue}
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}[triangle]
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\newcommand{\numberlabel}{\insertframenumber}
+\setbeamertemplate{footline}{\hfill{\color{Teal}\scriptsize\numberlabel}\hspace{3mm}\vspace{1mm}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\src}[1]{\par\smallskip{\scriptsize\color{Teal}#1\par}}
+\newcommand{\web}[2]{\href{#1}{\textcolor{Teal}{\underline{#2}}}}
+\newcommand{\oFourFile}[2]{%
+  \web{https://github.com/Goutham7358/Assignment3_Code/blob/f0be3a2db4c17fff45cb1fcf840d4652305f5265/#1}{#2}}
+\newcommand{\oFourUpstream}[2]{%
+  \web{https://github.com/mkubicek/india-aviation-stats/blob/16770ac59dae61ce7b80fd8bd67dd7f4cef280a6/data/processed/#1}{#2}}
+\newcommand{\figurewide}[2]{%
+  {\centering\includegraphics[width=\linewidth,height=#2,keepaspectratio]{figures/#1}\par}}
+\newcounter{backup}
+\newcommand{\backupslide}{\stepcounter{backup}\renewcommand{\numberlabel}{B\arabic{backup}}}
+
+\title{From Fragmentation to Duopoly}
+\subtitle{Market concentration and consolidation in Indian domestic aviation, 2015--2026}
+\author{Team 8 \enspace Macro Matrix\\[.4em]\small Goutham P, Meena Chidambaram, Sowmya K and Sweta Behera}
+\institute{DA 241o Managerial Economics \enspace Indian Institute of Science}
+\date{}
+\begin{document}
+
+% Sowmya K, slides 1--9; source: Macro-matrix-O1-Sowmya.pptx
+
+\begin{frame}
+\titlepage
+\note{Slide 1 \textperiodcentered{} Sowmya K (\textasciitilde{}12 sec | 0:00--0:12)
+Say aloud:
+Good morning. We are Team Macro Matrix. Our case study examines how airline exits and common-ownership consolidation transformed India's scheduled domestic aviation market between the year 2015 and 2026.
+
+---
+Viva Q\&A Cue: 26 airlines, 1,577 airline-months, 138 market-months (Apr 2020 omitted); Abstract \& §1.}
+\end{frame}
+
+\begin{frame}{Duopoly in Domestic Aviation}
+\footnotesize
+Duopoly in Domestic Aviation\par
+\smallskip\textbf{1. From a crowded sky to an asymmetric duopoly}\par
+\begin{itemize}
+\item Exits \& consolidation: Jet Airways (2019) and Go First (2023) exited; Tata acquired Air India (2022) and merged Vistara and AIX Connect (2024).
+\item 9 in 10 passengers: The top two airline groups' combined share (CR2) jumped from 60.7\% in 2015 to 91.3\% by July 2026.
+\end{itemize}
+\smallskip\textbf{2. Different logos, same owner}\par
+\begin{itemize}
+\item Hidden common ownership: Tata operated separate airline brands until late 2024---treating brand names as independent rivals masks true consolidation.
+\end{itemize}
+\smallskip\textbf{3. Fewer rivals, thinner safety net}\par
+\begin{itemize}
+\item Less competitive discipline: With only two dominant groups and a shrinking fringe, fewer rivals constrain fares and capacity.
+\item Shock vulnerability: When IndiGo cancelled thousands of flights in December 2025, rivals' spare capacity had narrowed from 9.79\% to 8.19\% of IndiGo's traffic.
+\end{itemize}
+\note{Slide 2 \textperiodcentered{} Sowmya K (\textasciitilde{}23 sec | 0:12--0:35)
+Say aloud:
+In eleven years, India shifted from many competitors to two dominant groups. Following the exits of Jet Airways and Go First, plus Tata's acquisition of Air India and its 2024 mergers, top-two share rose from 60.7\% to 91.3\%. HHI goes above 1,800 every month and rivals' spare capacity down to 8.19\% of IndiGo's traffic. During the December 2025 disruptions, market resilience was at stake since the rival's capacity had narrowed.
+
+---
+Viva Q\&A Cue: CR2 Jan 2015 \ensuremath{\rightarrow} Jul 2026 (Fig. 1); step sums 1,563 vs 1,988 (Table 4); buffer 9.79\% \ensuremath{\rightarrow} 8.19\% (Table 17) is aggregate, not route-level (§8).}
+\end{frame}
+
+\begin{frame}{Research Question \& Study Objectives}
+\footnotesize
+\scriptsize
+Research Question \& Study Objectives\par
+Research Question: How did major consolidation events (exits, acquisitions, and mergers) reshape concentration in India's scheduled domestic passenger market (2015--2026) once common ownership is accounted for, and has the oligopoly narrowed into a durable asymmetric duopoly?\par
+{\fontsize{6.5}{7.5}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.18\linewidth}YY@{}}
+\toprule
+\textbf{Objective} & \textbf{Analytical Focus} & \textbf{Primary Metrics \& Evidence} \\
+\midrule
+O1: Concentration \& Ownership & Assess whether the four consolidation events (2019--2024) produced lasting structural shifts in national concentration, separating brands from common and partial ownership. & Brand-HHI, Ownership-HHI, MHHI, CR2, effective firms (N), interrupted time-series regression. \\
+O2: Exit Absorption \& Consolidation & Quantify passenger and seat-capacity absorption after the Jet Airways (2019) and Go First (2023) exits, isolate Tata's fixed-share ownership effect, and review policy remedies. & Pre/post absorption ratios, HHI contributions, slot/fleet records, CCI Air India--Vistara order. \\
+O3: Entrant Scale \& Persistence & Evaluate whether the nine post-2015 entrants developed into meaningful, persistent national competitors across market-share growth, tenure, and financial viability. & \ensuremath{\geq}1\% national share for 24 consecutive months, seasonal route schedules, financial records. \\
+O4: Asymmetric Duopoly \& Resilience & Test whether IndiGo and Air India Group form an asymmetric duopoly nationally and on the top 20 airport pairs, and evaluate system resilience to disruptions. & National \& route CR2, HHI, share gap, fringe share, IndiGo route exposure, rivals' spare capacity buffer. \\
+\bottomrule
+\end{tabularx}
+}
+\smallskip
+\note{Slide 3 \textperiodcentered{} Sowmya K (\textasciitilde{}15 sec | 0:35--0:50)
+Say aloud:
+Our research question asks how exits, acquisitions, and mergers reshaped concentration once common ownership is accounted for---and whether the market has narrowed into a durable asymmetric duopoly. We address this across four objectives: O1 quantifies structural concentration and ownership wedges, O2 measures exit absorption and CCI remedies, O3 evaluates entrant persistence, and O4 tests route-level duopoly and system resilience.
+
+---
+Viva Q\&A Cue: O1--O3 use national monthly DGCA traffic (Jan 2015--Jul 2026); O4 adds DGCA schedules on the 20 busiest airport pairs (Apr 2019--Sep 2026). Term paper §§1.2--1.4.}
+\end{frame}
+
+\begin{frame}{Dataset used and unit of analysis}
+\footnotesize
+Dataset used and unit of analysis\par
+\smallskip\textbf{1. Dataset used}\par
+\begin{itemize}
+\item Primary official source: DGCA monthly scheduled domestic passenger traffic (Jan 2015--Jul 2026) --- \url{https://www.dgca.gov.in/digigov-portal/?baseLocale=en_US?page=259/4184/servicename}
+\item Pre-compiled raw download: Accessed via Kubicek (2026) scheduled GitHub export (carrier\_monthly.csv) --- \url{https://github.com/mkubicek/india-aviation-stats}
+\item Sample size: 26 airlines, 1,577 airline-months, and 138 market-months at the national level (April 2020 lockdown missing).
+\item Ownership stakes: Tata, partner, and minority stakes in Vistara and AirAsia India from company filings; no fare or cost data in this file.
+\end{itemize}
+\smallskip\textbf{2. Unit of analysis: the market-month}\par
+\begin{itemize}
+\item Group aggregation: Built by summing operating airline-months into controlling ownership groups each month.
+\item Groupings applied: Air India with Air India Express; Jet Airways with JetLite; Vistara and AirAsia India (AIX Connect) join the Air India Group from January 2022.
+\end{itemize}
+\note{Slide 4 \textperiodcentered{} Sowmya K (\textasciitilde{}15 sec | 0:50--1:05)
+Say aloud:
+For Dataset, we use DGCA monthly scheduled domestic passenger traffic across 26 airlines and 138 market-months, paired with company filings on Tata's pre-2022 stakes in Vistara and AirAsia India. Our unit of analysis is the market-month, aggregating operating airlines into controlling ownership groups from January 2022 onward.
+
+---
+Viva Q\&A Cue: Raw file carrier\_monthly.csv; Air India+AIX, Jet+JetLite, and Vistara/AirAsia join Air India Group from Jan 2022 (Table 22); no fare/cost data.}
+\end{frame}
+
+\begin{frame}{Data cleansing: keeping observed traffic intact}
+\footnotesize
+Data cleansing: keeping observed traffic intact\par
+Core principle: Drop only non-operating or out-of-scope rows; flag anomalies without overwriting reported DGCA passenger counts.\par
+\smallskip\textbf{Scope \& share closure}\par
+\begin{itemize}
+\item Scheduled domestic only: Excluded 1,773 out-of-scope rows (international/non-scheduled) and dropped 132 zero-passenger rows (airlines not flying).
+\item Consistent shares: Recomputed passenger shares directly from counts so every active month sums to 100\%.
+\end{itemize}
+\smallskip\textbf{Gap \& anomaly handling}\par
+\begin{itemize}
+\item Lockdown gap: April 2020 is left empty (nationwide aviation suspension) rather than imputed, yielding 138 observed market-months.
+\item Minor carrier jumps (outliers): 23 unexplained flags, all in carriers below 1\% market share; retained in the dataset---dropping them shifts Brand-HHI by \ensuremath{\leq}70.6 and Ownership-HHI/MHHI by \ensuremath{\leq}34.5 points.
+\end{itemize}
+\note{Slide 5 \textperiodcentered{} Sowmya K (\textasciitilde{}15 sec | 1:05--1:20)
+Say aloud:
+Data cleansing rule keeps observed passenger counts intact---we exclude non-scheduled and zero-passenger rows, and flagged anamolies without overwriting them. Data during covid duration isn't interpolated. Outliers and adhoc passenger share changes are retained.
+---
+Viva Q\&A Cue: 1,773 out-of-scope, 132 zero rows; 23 unexplained flags (<1\% share) shift Brand-HHI \ensuremath{\leq}70.6 and Own-HHI/MHHI \ensuremath{\leq}34.5 pts (Table 3, App. B.1.4).}
+\end{frame}
+
+\begin{frame}{O1.    Methodology: HHI, MHHI and interrupted time series}
+\footnotesize
+\scriptsize
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\textbf{1. Concentration measures}
+\begin{itemize}
+\item Brand-HHI \& Own-HHI: $\sum_i s_{it}^2$ vs. $\sum_g S_{gt}^2$ (0--10,000); effective firms $N_t=10{,}000/HHI_t$.
+\item CR2 (top-two share, \%): $s_{(1)}+s_{(2)}$; fringe $=100-CR2$.
+\item MHHI: $Own\text{-}HHI_t+\sum_j\sum_{k\ne j}\lambda_{jk}S_{jt}S_{kt}$, where
+\[
+\lambda_{jk}=\frac{\sum_i\gamma_{ij}\beta_{ik}}{\sum_i\gamma_{ij}\beta_{ij}}.
+\]
+\item Wedges \& benchmark: Grouping $=$ Own $-$ Brand; partial-ownership $=$ MHHI $-$ Own. HHI $>1{,}800$ = highly concentrated (DOJ/FTC, 2023); $\beta_{ik}$ = financial stake, $\gamma_{ik}$ = control share.
+\end{itemize}
+\end{column}
+\begin{column}{.49\textwidth}
+\textbf{2. Regression \& abrupt changes}
+\begin{itemize}
+\item Four events ($Post_{kt}$): Jet exit (May 2019), Tata acquisition (Jan 2022), Go First exit (Jun 2023), legal mergers (Dec 2024).
+\item Inference: $\gamma_k$ are estimated level shifts, not causal effects. H1 tests $\gamma_k>0$; H2 tests pre-2022 MHHI $>$ Own-HHI.
+\item Abrupt jumps: $M_t=0.6745[x_t-\operatorname{median}(x)]/MAD$; flag $|M_t|>3.5$ vs. windows D1--D7.
+\end{itemize}
+\end{column}
+\end{columns}
+\smallskip
+\textbf{3. Regression \& abrupt changes}
+\[
+Index_t=\alpha+\beta t+\sum_{k=1}^{4}\gamma_k Post_{kt}
++\delta COVID_t+\sum_{m=2}^{12}\mu_m M_{mt}+\varepsilon_t.
+\]
+\note{Slide 6 \textperiodcentered{} Sowmya K (\textasciitilde{}20 sec)
+Say aloud:
+Now deep diving into the objectives. For that, we compute Brand-HHI, Ownership-HHI, and MHHI alongside CR2. Ownership HHI is given by the sum of square of the group's total share of passengers while HHI gives the per airline squared value of passengers shares. We use a time-series regression to measure the permanent jump in concentration after each of the four events, while accounting for the steady monthly trend, COVID, and seasonal travel patterns across the year."
+---
+Viva Q\&A Cue: Post\_kt = 1 from event k onward; M\_mt sums m=2..12 to avoid dummy-variable trap (Jan = base); \ensuremath{\varepsilon}\_t is the residual error term.}
+\end{frame}
+
+\begin{frame}{O1 Period trajectory, robustness and limitations}
+\footnotesize
+O1 Period trajectory, robustness and limitations\par
+{\scriptsize
+\begin{tabularx}{\linewidth}{@{}Yrrrrrr@{}}
+\toprule
+\textbf{Period} & \textbf{Brand HHI} & \textbf{Own. HHI} & \textbf{MHHI} & \textbf{CR2 (\%)} & \textbf{Gap (pp)} & \textbf{Fringe (\%)} \\
+\midrule
+Pre-Jet exit (Jan 2015--Apr 2019) & 2,323.8 & 2,408.0 & 2,416.1 & 58.7 & 21.8 & 41.3 \\
+Jet exit to Tata (May 2019--Dec 2021) & 3,293.1 & 3,294.5 & 3,342.3 & 66.9 & 39.2 & 33.1 \\
+Tata to mergers (Jan 2022--Nov 2024) & 3,847.6 & 4,308.6 & 4,308.6 & 85.5 & 33.1 & 14.5 \\
+Post mergers (Dec 2024--Jul 2026) & 4,538.0 & 4,876.7 & 4,876.7 & 90.7 & 38.0 & 9.3 \\
+\bottomrule
+\end{tabularx}
+}
+\smallskip
+\begin{itemize}
+\item Oligopoly to asymmetric duopoly: Mean Own-HHI doubled (2,408 \ensuremath{\rightarrow} 4,877; 4.2 \ensuremath{\rightarrow} 2.1 equal-sized firms); fringe shrank 41.3\% \ensuremath{\rightarrow} 9.3\%.
+\item Regression \& stability: Four Own-HHI steps sum to 1,988 pts vs. 1,563 Brand-HHI
+\item Ownership adjustment \& limits: Partial-ownership wedge averaged 22.9 pts pre-2022. Only 20 months follow the mergers; without fares or costs, indices describe market structure, not pricing power.
+\end{itemize}
+\note{Slide 9 \textperiodcentered{} Sowmya K (\textasciitilde{}25 sec | 2:35--3:00)
+Say aloud:
+This table shows the HHI, ownership HHi and events corresponding to the sudden flagged values which summarize the structural shift: from pre-Jet exit to post-mergers, mean Ownership-HHI doubled from 2,408 to 4,877. The concentration ratio thus increased from 58.7\% to 90.7\% during the course of these four events. Gap with unit pp shows the difference between the largest and second largest groups's passenger shares which has grown over time. Fringe percent shows the combined passenger shares other than the top 2 which shrank from 41.3\% to 9.3\% - declined very much over time.
+
+---
+Viva Q\&A Cue: Table 21 (period means), Table 23 (robustness, all t \ensuremath{\geq} 2.2), §8 limitations (20 post-merger months, single COVID dummy).}
+\end{frame}
+
+\begin{frame}{O1 Interrupted time-series view of concentration}
+\footnotesize
+\scriptsize
+O1 Interrupted time-series view of concentration\par
+\figurewide{Index-over-months.png}{.52\textheight}
+Figure1: (a) fitted Ownership-HHI steps +312, +900, +640, +137 (COVID and seasonality netted out); (b) ownership CR2 steps +5.7, +17.9, +9.3, +1.4 pp; (c) Grouping Effect jumps at T2 and peaks near 600 pts in late 2024.\par
+\smallskip\textbf{Hypothesis1: Lasting event steps:}\par
+Each exit, acquisition, and merger produces a positive, lasting step in Ownership-HHI (no return to prior level).\par
+Supported for exits \& acquisition; weaker for mergers. Tata's acquisition adds +900 Own-HHI pts vs. +449 Brand-HHI; legal mergers add +137 Own-HHI once brands are already grouped.\par
+\note{Slide 7 \textperiodcentered{} Sowmya K (\textasciitilde{}28 sec | 1:40--2:08)
+Say aloud:
+Figure shows the full trajectory after COVID and seasonal variations are netted out. Ownership-HHI steps up permanently at all four events---+312, +900, +640, and +137 points. This answers the Hypothesis 1 which states each event produces ever lasting steps in the ownership HHI. Exits and acquisition show big step up in the ownership HHI. Tata's acquisition alone in 2022 added 900 points in ownership HHI which was previously 449 by brand. The panel b shows the top two groups cross 90\% market share. Panel c shows how much concentration is missed when we count airline brands separately. Before 2022, ownership effect is small but later, the grouping gap rises because the we count the Tata's airlines together. The hidden ownership gap surges at Tata's acquisition, peaking almost 600 points in late 2024.
+---
+Viva Q\&A Cue: Filled triangles = jump within 40 days of window end; D1 and D6 do not pass (Table 5). CR2 steps: +5.7, +17.9, +9.3, +1.4 pp (Table 23).}
+\end{frame}
+
+\begin{frame}{O1 Extra concentration points added by MHHI}
+\footnotesize
+O1 Extra concentration points added by MHHI\par
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}Y>{\centering\arraybackslash}p{.28\linewidth}>{\centering\arraybackslash}p{.26\linewidth}@{}}
+\toprule
+\textbf{Period} & \textbf{Average extra HHI pts (MHHI \ensuremath{-} Own)} & \textbf{Largest extra HHI pts} \\
+\midrule
+Jan 2015--Dec 2021 (Pre-acquisition) & 22.9 & 76.6 (Sep 2021) \\
+Jan 2022--Jul 2026 (Post-acquisition) & 0.0 & 0.0 \\
+\bottomrule
+\end{tabularx}
+}
+\smallskip
+Difference in Index Values = MHHI \ensuremath{-} Ownership-HHI (Tata's overlapping stakes in Vistara and AirAsia India). Even at its Sep 2021 peak (76.6 pts = 2.2\% of Own-HHI), partial ownership was small. From Jan 2022, both carriers are grouped inside Air India Group, so the partial-ownership wedge drops to zero and shifts into the Grouping Effect.\par
+\smallskip
+\smallskip\textbf{Hypothesis2: Partial-ownership wedge}\par
+MHHI exceeds Ownership-HHI before Jan 2022 (Tata's partial stakes), then vanishes once grouped.\par
+Panel (c): MHHI \ensuremath{-} Own averages 22.9 pts (0.8\%) before 2022, maximum 76.6 in Sep 2021 (2.2\%); zero from Jan 2022 under the grouping convention.\par
+Partially supported, small magnitude\par
+\note{Slide 9 (Table 6) \textperiodcentered{} Sowmya K (\textasciitilde{}12 sec)
+Say aloud:
+Table 6 isolates the partial-ownership wedge---MHHI minus Ownership-HHI. Before January 2022, Tata's overlapping stakes in Vistara and AirAsia India added an average of 22.9 points, peaking at 76.6 points in September 2021. From January 2022 onward, both carriers joined the Air India Group, so the extra partial-ownership term drops to zero. This answers the hypothesis 2 regarding partial-ownership wedge. Now over to Meena.
+
+---
+Viva Q\&A Cue: 76.6 pts = 2.2\% of Own-HHI; grouping effect (Own \ensuremath{-} Brand) captures common control from Jan 2022 onward.}
+\end{frame}
+
+% Meena Chidambaram, slides 5--6
+\begin{frame}{O2 \enspace How we measure who gained after each exit}
+\figurewide{o2_exit_share_paths.png}{.62\textheight}
+\small
+\begin{itemize}
+\item Compare each group's average passenger and seat-kilometre shares before and after exit.
+\item \textbf{Absorption} is the share gain divided by the exiting airline's average pre-exit share.
+\end{itemize}
+\src{DGCA monthly traffic via Kubicek. Term paper Figure 2 and Appendix B.2.}
+\end{frame}
+
+\begin{frame}{O2 \enspace IndiGo led passenger absorption after both exits}
+\small
+\begin{tabularx}{\linewidth}{@{}Yll@{}}
+\toprule
+\textbf{Measure} & \textbf{Jet Airways} & \textbf{Go First} \\
+\midrule
+Largest passenger absorption & IndiGo 37.7\% & IndiGo 66.0\% \\
+Largest capacity absorption & SpiceJet 30.4\% & IndiGo 66.0\% \\
+IndiGo's contribution to net passenger HHI rise & 473 of 444 points & 632 of 690 points \\
+\bottomrule
+\end{tabularx}
+\medskip
+\begin{itemize}
+\item \textbf{H3} Partially supported. The capacity leader differed after Jet's exit.
+\item \textbf{H4} Supported. IndiGo contributed over half the net HHI rise after each exit.
+\end{itemize}
+\src{Capacity shares use available seat-kilometres. Term paper Tables 7--8 and 18.}
+\end{frame}
+
+% Sweta Behera, slides 7--11
+\begin{frame}{O3 \enspace National market share}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.54\textwidth}
+  \figurewide{fig_o3_age.png}{.77\textheight}
+\end{column}
+\begin{column}{.43\textwidth}
+  \footnotesize
+  \begin{itemize}
+  \item Nine entrants; $\tau$ counts calendar months since first recorded passengers.
+  \item \textbf{Meaningful entry:} at least 1\% national passenger share for 24 consecutive months.
+  \item Only Vistara and Akasa met both criteria.
+  \end{itemize}
+  \begin{tabularx}{\linewidth}{@{}Yrr@{}}
+  \toprule
+  & \textbf{At $\tau=36$} & \textbf{Peak} \\
+  \midrule
+  Vistara & 3.58\% & 10.44\% \\
+  Akasa Air & 5.43\% & 6.36\% \\
+  \bottomrule
+  \end{tabularx}
+\end{column}
+\end{columns}
+\src{Passenger share is on a log scale. Criteria are study-defined. Term paper Figure 6 and Table 9.}
+\end{frame}
+
+\begin{frame}{O3 \enspace Regional entrants held strong positions on some routes}
+\small
+\begin{tabularx}{\linewidth}{@{}Yccc@{}}
+\toprule
+\textbf{Airline group} & \textbf{Records} & \textbf{Only operator} & \textbf{At least 50\%} \\
+\midrule
+Seven regional entrants & 109 & 75 & 80 \\
+Four that ceased & 50 & 32 & 35 \\
+\bottomrule
+\end{tabularx}
+\medskip
+\begin{itemize}
+\item Ceased entrants: TruJet, Flybig, Zoom Air and Air Deccan.
+\item Strong local route positions did not imply significant national market share.
+\end{itemize}
+\src{Each record is an airline--airport-pair--season observation; seasons differ and pairs may repeat. Scheduled departures, not verified operations. Term paper Table 11.}
+\end{frame}
+
+\begin{frame}{O3 \enspace Vistara and Akasa grew revenue but remained loss-making}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}YY@{}}
+\toprule
+ & \textbf{Vistara (FY2023 to FY2024)} & \textbf{Akasa Air (FY2025 to FY2026)} \\
+\midrule
+Revenue growth & 24.87\% & 34.59\% \\
+Net margin & $-11.36\%$ to $-3.80\%$ & $-43.28\%$ to $-44.03\%$ \\
+Latest loss after tax (Rs crore) & $581.1$ & $2{,}716.0$ \\
+\bottomrule
+\end{tabularx}
+\medskip
+\begin{itemize}
+\item Both grew revenue but remained loss-making in the latest year examined.
+\item Figures include domestic and international operations and cover different years.
+\end{itemize}
+\src{ICRA company figures. Term paper Tables 12 and 30.}
+\end{frame}
+
+\begin{frame}{O3 \enspace Regional airlines reported mixed financial outcomes}
+\small
+\begin{tabularx}{\linewidth}{@{}Yl@{}}
+\toprule
+\textbf{Airline} & \textbf{FY2025 profit after tax (Rs crore)} \\
+\midrule
+Star Air & $+68.75$ \\
+India One Air & $+3.34$ \\
+Fly91 & $-67.65$ \\
+\bottomrule
+\end{tabularx}
+\medskip
+\begin{itemize}
+\item Regional airlines reported mixed financial outcomes in the same year.
+\end{itemize}
+\src{FY2025 Ministry figures are provisional. Term paper Table 13.}
+\end{frame}
+
+\begin{frame}{O3 \enspace Entry and local strength did not ensure survival}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Outcome by July 2026} & \textbf{Entrants} \\
+\midrule
+Operating (4) & Akasa Air, Star Air, Fly91, India One Air \\
+Ceased (4) & TruJet, Flybig, Zoom Air, Air Deccan \\
+Merged (1) & Vistara \\
+\bottomrule
+\end{tabularx}
+\medskip
+\begin{itemize}
+\item Flybig reported net profits in FY2023 and FY2024; Zoom Air reported positive operating results in earlier years. Both later ceased.
+\item Entry, local route dominance and occasional profits did not necessarily ensure sustained national competition or long-term survival.
+\end{itemize}
+\src{Financial results use different accounting measures. These comparisons do not establish causation. Term paper Tables 9, 11 and 31.}
+\end{frame}
+
+% Goutham P, slides 12--19
+\begin{frame}{O4: Research objective and data}
+Do IndiGo and Air India Group form an asymmetric duopoly nationally and on busy routes?
+How well could the market absorb a disruption at IndiGo?\par
+\medskip
+
+\textbf{National passengers} \enspace {\small January 2015}\par
+\smallskip
+\begin{columns}[c,onlytextwidth]
+  \column{.51\textwidth}
+  {\small Air India\quad 1,104,361 passengers\par
+  Air India Express\quad 14,633 passengers}
+  \column{.07\textwidth}
+  \centering\textcolor{Teal}{$\longrightarrow$}
+  \column{.38\textwidth}
+  Both tagged \textbf{Air India Group}
+\end{columns}
+
+\medskip
+\textbf{Route flights} \enspace {\small Akasa Air, Delhi--Pune, June 2026}\par
+\smallskip
+\begin{columns}[c,onlytextwidth]
+  \column{.51\textwidth}
+  {\small 2 scheduled flights per day each way\par
+  $\times$ 2 directions $\times$ 30 days}
+  \column{.07\textwidth}
+  \centering\textcolor{Teal}{$\longrightarrow$}
+  \column{.38\textwidth}
+  \textbf{120 Akasa flights}\par
+  {\small 120 of 1,430 flights (8.39\%)}
+\end{columns}
+
+\medskip
+\textbf{Spare capacity} \enspace {\small Akasa Air, December 2025}\par
+\smallskip
+\begin{columns}[c,onlytextwidth]
+  \column{.51\textwidth}
+  {\small 899.68 million seat-km offered\par
+  $-$ 857.37 million passenger-km flown}
+  \column{.07\textwidth}
+  \centering\textcolor{Teal}{$\longrightarrow$}
+  \column{.38\textwidth}
+  \textbf{42.31 million} spare seat-km
+\end{columns}
+
+\src{DGCA schedules and monthly traffic. Data and formulas in B3. Detailed examples in \hyperlink{o4-raw-records}{B13}.}
+\end{frame}
+
+\begin{frame}{H5: National concentration}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.50\textwidth}
+  \figurewide{o4_national_cr2_share_gap.pdf}{.65\textheight}
+\end{column}
+\begin{column}{.48\textwidth}
+  \footnotesize
+  \textbf{H5} \enspace Every month from Dec 2024 to Jul 2026, IndiGo and Air India Group are the top two, CR2 is at least 80\%, and the gap exceeds 20 percentage points.
+
+  \smallskip
+  \textbf{Supported} \enspace All three held in \textbf{20 of 20 months}.
+
+  \par\smallskip
+  \textbf{Focus-period medians}\par
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+  \toprule
+  \textbf{Sample} & \textbf{CR2} & \textbf{Gap (pp)} & \textbf{Fringe} \\
+  \midrule
+  National & 90.91\% & 37.35 & 9.09\% \\
+  Top 20 pairs & 89.55\% & 11.92 & 10.45\% \\
+  Top 10 pairs & 89.37\% & 7.69 & 10.63\% \\
+  \bottomrule
+  \end{tabularx}
+\end{column}
+\end{columns}
+\src{National shares use passengers. Route shares use scheduled flights. Term paper Figure 1 and Tables 14 and 16.}
+\end{frame}
+
+\begin{frame}{H6: Route-level concentration}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.60\textwidth}
+  \figurewide{o4_route_coverage_hhi.pdf}{.68\textheight}
+\end{column}
+\begin{column}{.38\textwidth}
+  \small
+  \textbf{H6} \enspace Ownership HHI based on scheduled-flight shares exceeds 1,800 in more than half the usable airport-pair months.
+
+  \smallskip
+  \textbf{Supported} \enspace \textbf{1,143 of 1,150} observations (99.39\%).
+
+  \smallskip
+  IndiGo supplied $\geq60\%$ of scheduled flights in 79 observations and was the sole operator in none.
+\end{column}
+\end{columns}
+\src{20 fixed airport pairs, Apr 2019--Sep 2026. Term paper Figure 3 and Table 15. Heat map in B2.\par
+The \web{https://www.justice.gov/atr/merger-guidelines/applying-merger-guidelines/guideline-1}{2023 U.S. Merger Guidelines} classify markets with HHI above 1,800 as highly concentrated.}
+\end{frame}
+
+\begin{frame}{H7: Rivals' capacity buffer}
+\small
+\textbf{H7} \enspace Rivals' unused capacity relative to IndiGo's passenger-km is lower in December 2025 than in December 2024.
+\medskip
+
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+\textbf{Inputs and result} & \textbf{Dec 2024} & \textbf{Dec 2025} \\
+\midrule
+Rivals' available seat-km (ASK), billion & 6.385 & 6.619 \\
+Rivals' revenue passenger-km (RPK), billion & 5.493 & 5.947 \\
+Rivals' unused capacity (ASK minus RPK), billion & 0.892 & 0.672 \\
+IndiGo's revenue passenger-km, billion & 9.113 & 8.208 \\
+\textbf{Buffer as a share of IndiGo's RPK} & \textbf{9.79\%} & \textbf{8.19\%} \\
+\bottomrule
+\end{tabularx}
+\par\medskip
+\textbf{Supported} \enspace The aggregate buffer fell 1.60 percentage points. Rebooking depends on seats available on the affected routes and dates.
+\src{DGCA monthly traffic via Kubicek, rounded after calculation. Term paper Table 17.}
+\end{frame}
+
+\begin{frame}{What the results say about potential market power}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Course concept} & \textbf{What it helps explain} \\
+\midrule
+Asymmetric oligopoly & Two groups carry most passengers nationally, with IndiGo ahead and a small fringe. \\
+Cournot & With quantity competition and unchanged demand elasticity, higher HHI implies higher market-share-weighted markups in the model. \\
+Stackelberg & A large aircraft order can signal a commitment to future capacity. A test would require the rivals' response. \\
+\bottomrule
+\end{tabularx}
+\medskip
+Our results describe market structure. We lack the fare and cost data needed to measure actual markups.
+\src{Term paper §§6.1 and 8. IndiGo's 2023 order is discussed in §6.1.}
+\end{frame}
+
+\begin{frame}{How India supports competition and protects passengers}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.22\linewidth}Y@{}}
+\toprule
+\textbf{Area} & \textbf{Measure} \\
+\midrule
+Aircraft leasing & 2025 Aircraft Objects Act gives domestic force to the Cape Town framework. \\
+Regional connectivity & Modified UDAN supports service on underserved routes. \\
+Merger review & CCI obtained minimum-capacity commitments on seven Air India--Vistara domestic overlaps. \\
+Temporary relief & COVID fare bands, Pahalgam fare-cap advice and December 2025 fare ceilings. Fuel-price increase capped at 25\% in April--May 2026. \\
+Fare oversight & DGCA's Tariff Monitoring Unit checks quotes. Bharatiya Vayuyan Niyam, 2026 takes effect on 1 January 2027. \\
+Disruption response & DGCA ordered operational reforms. CCI consulted on IndiGo's proposed slot release and rebooking commitments. \\
+\bottomrule
+\end{tabularx}
+\src{\web{https://www.indiacode.nic.in/bitstream/123456789/21133/1/a2025-17.pdf}{2025 Act}
+\quad\web{https://www.pib.gov.in/PressReleasePage.aspx?PRID=2285420}{UDAN}
+\quad\web{https://www.cci.gov.in/images/caseorders/en/order1695297548.pdf}{CCI order}
+\quad\web{https://sansad.in/getFile/annex/270/AU171_bCw76J.pdf?source=pqars}{Fare caps}
+\quad\web{https://www.sansad.in/getFile/annex/271/AU7_yCVRuY.pdf?source=pqars}{Fuel}
+\quad\web{https://www.pib.gov.in/FactsheetDetails.aspx?Id=151161}{2026 rules}
+\quad\web{https://www.pib.gov.in/PressReleasePage.aspx?PRID=2215709}{DGCA reforms}
+\quad\web{https://www.cci.gov.in/public/images/publicnotices/en/notice-for-website-public-comments1784805162.pdf}{CCI consultation}}
+\end{frame}
+
+\begin{frame}{Our recommendations}
+\small
+\textbf{DGCA and Competition Commission of India}
+\begin{itemize}
+  \item Publish TMU fare checks, paid fares and passenger counts by airline and route.
+  \item Report on route commitments. Consider releasing slots and gates to viable rivals.
+\end{itemize}
+
+\medskip
+\textbf{Ministry of Civil Aviation and airport operators}
+\begin{itemize}
+  \item Use independent slot coordinators at busy airports and publish peak-hour slot use.
+  \item Track whether UDAN routes keep flying as support tapers.
+\end{itemize}
+
+\medskip
+\textbf{Airlines, new entrants and lenders}
+\begin{itemize}
+  \item Base expansion on passenger demand, route costs and secured funding.
+  \item Test 24-hour rebooking across airlines using spare seats by route and date.
+\end{itemize}
+
+\src{Term paper Section 7 and the measures on slide 17.}
+\end{frame}
+
+\begin{frame}{Conclusion}
+\begin{itemize}
+  \setlength{\itemsep}{.72em}
+  \item \textbf{Nationally} \enspace Exits and mergers pushed India towards an asymmetric duopoly.
+  \item \textbf{Busy routes} \enspace IndiGo and Air India Group were closer on the 10 busiest airport pairs.
+  \item \textbf{New entrants} \enspace Of nine entrants, only Vistara and Akasa sustained a meaningful national share. Vistara later merged with Air India.
+  \item \textbf{Resilience} \enspace Rivals had a smaller capacity buffer in December 2025 than a year earlier.
+\end{itemize}
+
+\bigskip
+\textcolor{Teal}{\textbf{Passengers need a reliable alternative on the route they fly.}}\par
+\medskip
+{\scriptsize\color{Teal}Term paper Section 9.}
+\end{frame}
+
+\appendix
+
+\backupslide
+\begin{frame}{Hypotheses and evidence}
+\small
+\begin{tabularx}{\linewidth}{@{}llY@{}}
+\toprule
+ & \textbf{Outcome} & \textbf{Supporting evidence} \\
+\midrule
+H1 & Qualified support & Supported for exits and acquisition. Weaker evidence for legal mergers. \\
+H2 & Partially supported & Small pre-2022 partial-ownership adjustment. \\
+H3 & Partially supported & IndiGo led passengers after both exits. SpiceJet led Jet capacity. \\
+H4 & Supported & IndiGo contributed over half the HHI rise after each exit. \\
+H5 & Supported & All national criteria held in 20 of 20 focus-period months. \\
+H6 & Supported & HHI above 1,800 in 1,143 of 1,150 observations. \\
+H7 & Supported & Capacity ratio fell from 9.79\% to 8.19\%. \\
+\bottomrule
+\end{tabularx}
+\src{Term paper Table 18. O3 has an expected relationship rather than a numbered hypothesis.}
+\end{frame}
+
+\backupslide
+\begin{frame}{How ownership HHI varied across airport pairs}
+\figurewide{o4_route_hhi_heatmap.pdf}{.76\textheight}
+\src{Grey cells mark unavailable airport-pair months. DGCA schedules. Term paper Figure 7.}
+\end{frame}
+
+\backupslide
+\begin{frame}{O4 \enspace Data links, processing and formulas}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+ & \textbf{Exact source inputs} & \textbf{Prepared CSVs} \\
+\midrule
+National and capacity & \oFourFile{data/raw/carrier_monthly.csv}{Study input CSV} and \oFourUpstream{carrier_monthly.csv}{pinned upstream CSV} &
+  \oFourFile{data/processed/national_airline_monthly.csv}{Passenger panel} and \oFourFile{data/processed/capacity_airline_monthly.csv}{ASK/RPK panel} \\
+Airport pairs & \web{https://github.com/Goutham7358/Assignment3_Code/tree/f0be3a2db4c17fff45cb1fcf840d4652305f5265/data/raw/route_schedules}{228 DGCA PDFs}, \oFourFile{data/raw/route_schedule_manifest.json}{original URLs}, \oFourFile{data/raw/domestic_route_monthly.csv}{2025 ranking input} &
+  \oFourFile{data/processed/routes/top20_routes.csv}{Pair ranks}, \oFourFile{data/processed/routes/group_route_monthly.csv}{group flight counts}, \oFourFile{data/processed/routes/route_monthly.csv}{pair-month metrics} \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\textbf{Preparation} \enspace Keep scheduled domestic records with passengers and apply date-specific ownership. For routes, extract PDF rows with Poppler, expand valid weekdays into dates, deduplicate flight-days and pool directions. Apply documented exclusions and keep full months with at least 10 usable pairs.
+
+\smallskip
+\textbf{Pair-month screen} \enspace $\sum_a |D_a-A_a|/\sum_a D_a\leq0.05$, summing airline departures $D_a$ and arrivals $A_a$ at both endpoints.
+
+\smallskip
+\textbf{Concentration} \enspace $s_g=100X_g/\sum_g X_g$, for passengers or scheduled flights.
+\par
+HHI $=\sum_g s_g^2$. CR2 $=s_1+s_2$. Gap $=s_1-s_2$. Fringe $=100-\mathrm{CR2}$.
+
+\smallskip
+\textbf{Capacity buffer} \enspace $100\times\sum_{i\ne\mathrm{IndiGo}}(\mathrm{ASK}_i-\mathrm{RPK}_i)/\mathrm{RPK}_{\mathrm{IndiGo}}$.
+\src{\oFourFile{data/source/README.md}{Preparation scripts}\quad
+\oFourFile{O4/README.md}{O4 analysis and worked CSVs}\quad
+\oFourFile{O4/output/tables/hypothesis_results.csv}{H5--H7 results}. Term paper Appendix B.4.}
+\end{frame}
+
+\backupslide
+\begin{frame}{SpiceJet's fleet and financial strain}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Period} & \textbf{Development} \\
+\midrule
+March 2019 & Grounding took 13 Boeing 737 MAX aircraft out of service. \\
+2020 onward & COVID-19 weakened traffic. Cash constraints and grounded aircraft raised pressure on operations. \\
+September 2026 & Domestic passenger share 0.6\%, down from 3.9\% in January. Cancellation rate 20.29\%, against 1.15\% across the sector. \\
+November 2026 & DGCA notice reported. Board approved a proposed fundraise of up to Rs 5,500 crore, subject to approvals. \\
+\bottomrule
+\end{tabularx}
+\src{\web{https://www.careratings.com/upload/CompanyFiles/PR/202604130443_Spicejet_Limited.pdf}{CARE Ratings}
+\quad\web{https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/dataReports/aviationDataStatistics/airTransport/domestic/airTraffic/traffic\%20Data\%20Sep\%2026.pdf}{DGCA September traffic}
+\quad\web{https://corporate.spicejet.com/Content/pdf/OutcomeofBoardMeeting_18112026.pdf}{Exchange filing}
+\quad\web{https://www.business-standard.com/amp/industry/aviation/dgca-issues-show-cause-notice-to-spicejet-over-flight-cancellations-delays-126112000561_1.html}{PTI on DGCA notice}}
+\end{frame}
+
+\backupslide
+\begin{frame}{Indian fares and aircraft leasing rules over time}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Period} & \textbf{What changed} \\
+\midrule
+1953--1990s & Government approval of fares. Rule 135B required prior approval for changes from 1975. \\
+1994 onward & Liberalisation moved pricing to airlines. Some legacy approval controls continued through 2001. \\
+2008 and 2025 & India joined the Cape Town framework. The 2025 Act gives its aircraft creditor remedies force in Indian law. \\
+January 2027 & The 2026 Niyam replaces the 1937 Rules. Rule 192 covers disclosure and exceptional temporary intervention. \\
+\bottomrule
+\end{tabularx}
+\src{\web{https://sansad.in/getFile/rsnew/Committee_site/Committee_File/ReportFile/20/173/353_2023_8_12.pdf?source=rajyasabha}{Parliament fare history}
+\quad\web{https://www.unidroit.org/instruments/security-interests/aircraft-protocol/states-parties/}{Cape Town}
+\quad\web{https://www.indiacode.nic.in/bitstream/123456789/21133/1/a2025-17.pdf}{2025 Act}
+\quad\web{https://www.pib.gov.in/FactsheetDetails.aspx?Id=151161}{2026 rules}}
+\end{frame}
+
+\backupslide
+\begin{frame}{Why India changed slot allocation in 2007}
+\small
+\begin{enumerate}
+\item AAI generally led seasonal slot allocation before 2007.
+\item The new joint-venture airport operators at Delhi and Mumbai assessed apron and terminal capacity and assigned slots in consultation with AAI.
+\item AAI still assessed runway capacity and provided air traffic services. DGCA approved the schedules.
+\end{enumerate}
+\medskip
+\textbf{Example} \enspace An 8 a.m. departure needs runway capacity, a stand and a compatible arrival slot at the other airport.
+\src{\web{https://www.civilaviation.gov.in/sites/default/files/migration/moca_003128.pdf}{MoCA slot guidelines, Section III}.}
+\end{frame}
+
+\backupslide
+\begin{frame}{Airline competition in India, the US and the EU}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}lYYY@{}}
+\toprule
+ & \textbf{India} & \textbf{US} & \textbf{EU} \\
+\midrule
+Slots & Airport operator appoints the coordinator. & FAA administers slots at airports such as JFK and LaGuardia. & Independent coordinators allocate at congested airports. \\
+Fare data & Fare ranges and DGCA quote checks. & Public ticket sample shows fares paid. & Eurostat tracks fare price trends. \\
+Merger case & Capacity floor on seven Air India--Vistara overlaps. & American--US Airways gave up slots and gates. & Lufthansa--ITA made Linate slots available to easyJet. \\
+\bottomrule
+\end{tabularx}
+\medskip
+For India, stronger allocation review, paid-fare data and usable slots for viable rivals would address three different gaps.
+\src{\web{https://transport.ec.europa.eu/transport-modes/air/airports/slots_en}{EU slots}
+\quad\web{https://www.faa.gov/about/office_org/headquarters_offices/ato/service_units/systemops/perf_analysis/slot_administration/slot_administration_schedule_facilitation/level-3-airports}{FAA}
+\quad\web{https://www.bts.gov/newsroom/first-quarter-od40-data-live}{US fares}
+\quad\web{https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_24_6123/IP_24_6123_EN.pdf}{EU merger remedy}}
+\end{frame}
+
+\backupslide
+\begin{frame}{What happened when a rival entered?}
+\small
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+\textbf{Case} & \textbf{What government changed} & \textbf{Observed result} \\
+\midrule
+Australia, 1990 & Opened a protected two-airline market. & Average nominal fares fell 31.6\% during the first Compass episode. \\
+Newark, 2010 & Merger review led to a 36-slot transfer to Southwest. & Average fares fell 5--27\% year over year on five routes it entered. \\
+Haneda, 1997--98 & Used new runway capacity for entrants. & Incumbents offered discounts up to 40--50\% on two affected routes. \\
+Dublin--London, 1986 & Allowed Ryanair into a two-airline market. & The unrestricted return fare roughly halved. \\
+\bottomrule
+\end{tabularx}
+\medskip
+Different fare measures and time windows. Compass later exited.
+\src{\web{https://www.accc.gov.au/media-release/air-fares-before-and-after-compass}{ACCC}
+\quad\web{https://www.justice.gov/archives/opa/pr/justice-department-files-antitrust-lawsuit-block-uniteds-monopolization-takeoff-and-landing}{US DOJ}
+\quad\web{https://www.mofa.go.jp/j_info/japan/regulate/approach9904.html}{Japanese government}
+\quad\web{https://www.econstor.eu/bitstream/10419/76548/1/cesifo_wp1170.pdf}{Dublin fare study}}
+\end{frame}
+
+% Sweta Behera, backup slides on O3
+\backupslide
+\begin{frame}{O3 \enspace How long each entrant operated and how large it grew}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.62\textwidth}
+  \figurewide{fig_o3_lifespans.png}{.72\textheight}
+\end{column}
+\begin{column}{.36\textwidth}
+  \small
+  \begin{itemize}
+  \item Colour shows the outcome at July 2026.
+  \item Akasa held 4.24\% at 12 months. Vistara held 1.97\%.
+  \item Vistara merged on 12 November 2024.
+  \item Traffic endpoints are not legal closure dates. TruJet closed legally on 11 May 2022.
+  \end{itemize}
+\end{column}
+\end{columns}
+\src{DGCA monthly traffic via Kubicek. Term paper Figure 5, Table 28 and Appendix B.3.1.}
+\end{frame}
+
+\backupslide
+\begin{frame}{O3 \enspace Why local dominance was not enough}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Idea} & \textbf{What the O3 evidence shows} \\
+\midrule
+Fixed costs & Aircraft leases must be paid even when seats are empty. More passengers on existing flights spread them over more tickets. \\
+Small routes & A large share of a small route may still give too few passengers. TruJet supplied all 60 Chennai--Salem flights on a route with 3,281 passengers. \\
+Survival & Entry, revenue growth and occasional profits did not ensure survival. \\
+Funding & Funding can sustain expansion despite losses. Accounting profit need not cover investors' opportunity cost of capital. \\
+\bottomrule
+\end{tabularx}
+\medskip
+These comparisons are limited by different airline ages and incomplete finances. Our results support Oliveira and Oliveira (2018): entry alone does not ensure effective competition.
+\src{Term paper §6.1, §6.3.3 and Appendix B.3.2.}
+\end{frame}
+
+\backupslide
+\begin{frame}{O3 \enspace Data links, processing and formulas}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+ & \textbf{Exact source inputs} & \textbf{Prepared files and outputs} \\
+\midrule
+National shares & \oFourUpstream{carrier_monthly.csv}{pinned upstream Input CSV} &
+  \oFourFile{O3/output/tables/o3_nine_table.csv}{Entrant summary} and \oFourFile{O3/output/tables/o3_all_brands_table.csv}{all brands considered} \\
+Airport pairs & \web{https://github.com/Goutham7358/Assignment3_Code/tree/f0be3a2db4c17fff45cb1fcf840d4652305f5265/data/raw/route_schedules}{228 DGCA PDFs} and \oFourFile{data/raw/route_schedule_manifest.json}{original URLs} &
+  \oFourFile{data/interim/routes/o3_schedule_rows.csv}{Schedule rows}, \oFourFile{data/interim/routes/o3_station_codes.csv}{station codes}, \oFourFile{O3/output/tables/route9_selected_season_summary.csv}{selected seasons}, \oFourFile{O3/output/tables/route9_fullseason_detail.csv}{route detail} and \oFourFile{O3/output/tables/route9_monthly_check.csv}{monthly check} \\
+Finances & \oFourFile{data/raw/o3_financial_records.csv}{Financial records CSV}: ICRA, Ministry of Civil Aviation and Rajya Sabha figures &
+  \oFourFile{O3/output/tables/o3_financial_ratios.csv}{Revenue growth and margins} for Vistara and Akasa \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\textbf{Preparation} \enspace Keep scheduled domestic records with passengers. An entrant is meaningful if its share reaches 1\% and persistent if it stays at or above 1\% for 24 consecutive calendar months. For routes, extract all airlines' rows from the PDFs, infer station codes, remove duplicates, clip to the IATA season and count operating weekdays within each validity period. Pool both directions. The selected season is the latest before closure or merger, or the latest available (229 airline--airport-pair records).
+
+\smallskip
+\textbf{Shares} \enspace $s_{a,t}=100\,p_{a,t}/\sum_b p_{b,t}$ for national passengers $p$. Season share $=100\,D_{a,r,s}/\sum_b D_{b,r,s}$, with $D_{a,r,s}=\sum_{j\in(a,r)}\sum_{d\in s}\mathbf{1}\{b_j\le d\le e_j\}\,\mathbf{1}\{\mathrm{weekday}(d)\in W_j\}$.
+
+\smallskip
+\textbf{Finances} \enspace Revenue growth $=100\,(\mathrm{OI}_1-\mathrm{OI}_0)/\mathrm{OI}_0$. Net margin $=100\,\mathrm{PAT}/\mathrm{OI}$.
+\src{\oFourFile{data/source/README.md}{Preparation scripts}\quad
+\oFourFile{O3/README.md}{O3 analysis and outputs}\quad
+\oFourFile{data/ROUTE_SOURCES.md}{Route input notes}. Term paper Appendix B.3.}
+\end{frame}
+
+\backupslide
+\begin{frame}{Data and supporting material}
+\small
+\begin{itemize}
+\item \textbf{National concentration and exits} \enspace DGCA monthly airline traffic via Kubicek.
+\item \textbf{Routes and entry} \enspace DGCA approved domestic schedules, company and Ministry financial records.
+\item \textbf{Policy} \enspace Ministry of Civil Aviation, Parliament, DGCA and CCI records.
+\item \textbf{Replication} \enspace \web{https://github.com/Goutham7358/Assignment3_Code}{Analysis code and cleaned inputs}, and Appendix B of the term paper.
+\end{itemize}
+\end{frame}
+
+\backupslide
+\begin{frame}[label=o4-raw-records]{O4 \enspace Raw records and processed data}
+\footnotesize
+We check for an asymmetric duopoly nationally and on the 20 busiest airport pairs, and assess how well the market could absorb a disruption at IndiGo.
+
+\setbeamercolor{block title}{fg=Navy,bg=PaleBlue}
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+\begin{block}{National passenger counts \enspace January 2015}
+\begin{columns}[T,onlytextwidth]
+\column{.45\textwidth}
+\oFourFile{data/raw/carrier_monthly.csv}{Raw domestic traffic records}\par
+Air India \enspace 1,104,361 passengers\par
+Air India Express \enspace 14,633 passengers
+\column{.07\textwidth}
+\centering\color{Teal}$\longrightarrow$
+\column{.48\textwidth}
+\oFourFile{data/processed/national_airline_monthly.csv}{Processed rows} \enspace \textbf{Air India Group}\par
+Air India \enspace 1,104,361\par
+Air India Express \enspace 14,633
+\end{columns}
+\end{block}
+
+\begin{block}{Route flight shares \enspace Akasa Air, Delhi--Pune}
+\begin{columns}[T,onlytextwidth]
+\column{.45\textwidth}
+\web{https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/scheduled/domestic/SNVAviation\%20Private\%20Limited_SS_2026.pdf}{DGCA summer 2026 schedule, pp. 9 and 17}\par
+Delhi to Pune \enspace QP1608, QP1809\par
+Pune to Delhi \enspace QP1607, QP1810
+\column{.07\textwidth}
+\centering\color{Teal}$\longrightarrow$
+\column{.48\textwidth}
+\oFourFile{data/processed/routes/airline_route_monthly.csv}{Monthly counts after expanding flight days}\par
+June 2026 \enspace 60 flights each way\par
+\textbf{120 of 1,430} scheduled flights (8.39\%)
+\end{columns}
+\end{block}
+
+\begin{block}{Spare capacity \enspace Akasa Air, December 2025}
+\begin{columns}[T,onlytextwidth]
+\column{.45\textwidth}
+\oFourFile{data/raw/carrier_monthly.csv}{ASK and RPK from the raw traffic file}\par
+899.68m seat-km offered (ASK)\par
+857.37m passenger-km flown (RPK)
+\column{.07\textwidth}
+\centering\color{Teal}$\longrightarrow$
+\column{.48\textwidth}
+\oFourFile{O4/output/tables/capacity_buffer_airline.csv}{Spare capacity from ASK minus RPK}\par
+\textbf{42.31m spare seat-km} for Akasa Air\par
+All rivals combined \enspace 671.94m spare seat-km
+\end{columns}
+\end{block}
+
+\src{Term paper §§1.3 and 3.3, and Appendix B.4. Processing steps and formulas are in backup B3.}
+\end{frame}
+
+\end{document}
