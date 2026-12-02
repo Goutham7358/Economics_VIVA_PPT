@@ -35,35 +35,219 @@
 
 % Sowmya K, slides 1--4
 \begin{frame}
-  \titlepage
+\titlepage
+\note{Slide 1 \textperiodcentered{} Sowmya K (\textasciitilde{}12 sec | 0:00--0:12)
+Say aloud:
+Good morning. We are Team Macro Matrix. Our case study examines how airline exits and common-ownership consolidation transformed India's scheduled domestic aviation market between the year 2015 and 2026.
+
+---
+Viva Q\&A Cue: 26 airlines, 1,577 airline-months, 138 market-months (Apr 2020 omitted); Abstract \& §1.}
 \end{frame}
 
-\begin{frame}{How did consolidation change domestic aviation?}
-\small
-How did exits, acquisitions and mergers reshape passenger concentration in India once common ownership is taken into account?
-\medskip
+\begin{frame}{Duopoly in Domestic Aviation}
+\footnotesize
+Duopoly in Domestic Aviation\par
+\smallskip\textbf{1. From a crowded sky to an asymmetric duopoly}\par
+\begin{itemize}
+\item Exits \& consolidation: Jet Airways (2019) and Go First (2023) exited; Tata acquired Air India (2022) and merged Vistara and AIX Connect (2024).
+\item 9 in 10 passengers: The top two airline groups' combined share (CR2) jumped from 60.7\% in 2015 to 91.3\% by July 2026.
+\end{itemize}
+\smallskip\textbf{2. Different logos, same owner}\par
+\begin{itemize}
+\item Hidden common ownership: Tata operated separate airline brands until late 2024---treating brand names as independent rivals masks true consolidation.
+\end{itemize}
+\smallskip\textbf{3. Fewer rivals, thinner safety net}\par
+\begin{itemize}
+\item Less competitive discipline: With only two dominant groups and a shrinking fringe, fewer rivals constrain fares and capacity.
+\item Shock vulnerability: When IndiGo cancelled thousands of flights in December 2025, rivals' spare capacity had narrowed from 9.79\% to 8.19\% of IndiGo's traffic.
+\end{itemize}
+\note{Slide 2 \textperiodcentered{} Sowmya K (\textasciitilde{}23 sec | 0:12--0:35)
+Say aloud:
+In eleven years, India shifted from many competitors to two dominant groups. Following the exits of Jet Airways and Go First, plus Tata's acquisition of Air India and its 2024 mergers, top-two share rose from 60.7\% to 91.3\%. HHI goes above 1,800 every month and rivals' spare capacity down to 8.19\% of IndiGo's traffic. During the December 2025 disruptions, market resilience was at stake since the rival's capacity had narrowed.
 
-\begin{tabularx}{\linewidth}{@{}lY@{}}
+---
+Viva Q\&A Cue: CR2 Jan 2015 \ensuremath{\rightarrow} Jul 2026 (Fig. 1); step sums 1,563 vs 1,988 (Table 4); buffer 9.79\% \ensuremath{\rightarrow} 8.19\% (Table 17) is aggregate, not route-level (§8).}
+\end{frame}
+
+\begin{frame}{Research Question \& Study Objectives}
+\footnotesize
+\scriptsize
+Research Question \& Study Objectives\par
+Research Question: How did major consolidation events (exits, acquisitions, and mergers) reshape concentration in India's scheduled domestic passenger market (2015--2026) once common ownership is accounted for, and has the oligopoly narrowed into a durable asymmetric duopoly?\par
+{\fontsize{6.5}{7.5}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.18\linewidth}YY@{}}
 \toprule
-\textbf{Objective} & \textbf{What we look at} \\
+\textbf{Objective} & \textbf{Analytical Focus} & \textbf{Primary Metrics \& Evidence} \\
 \midrule
-O1 & Changes in concentration around major events \\
-O2 & Who gained passengers and capacity after airline exits \\
-O3 & Whether entrants reached and sustained national scale \\
-O4 & Concentration and disruption resilience \\
+O1: Concentration \& Ownership & Assess whether the four consolidation events (2019--2024) produced lasting structural shifts in national concentration, separating brands from common and partial ownership. & Brand-HHI, Ownership-HHI, MHHI, CR2, effective firms (N), interrupted time-series regression. \\
+O2: Exit Absorption \& Consolidation & Quantify passenger and seat-capacity absorption after the Jet Airways (2019) and Go First (2023) exits, isolate Tata's fixed-share ownership effect, and review policy remedies. & Pre/post absorption ratios, HHI contributions, slot/fleet records, CCI Air India--Vistara order. \\
+O3: Entrant Scale \& Persistence & Evaluate whether the nine post-2015 entrants developed into meaningful, persistent national competitors across market-share growth, tenure, and financial viability. & \ensuremath{\geq}1\% national share for 24 consecutive months, seasonal route schedules, financial records. \\
+O4: Asymmetric Duopoly \& Resilience & Test whether IndiGo and Air India Group form an asymmetric duopoly nationally and on the top 20 airport pairs, and evaluate system resilience to disruptions. & National \& route CR2, HHI, share gap, fringe share, IndiGo route exposure, rivals' spare capacity buffer. \\
 \bottomrule
 \end{tabularx}
-\src{Term paper §§1--3. National sample covers scheduled domestic passengers.}
+}
+\smallskip
+\note{Slide 3 \textperiodcentered{} Sowmya K (\textasciitilde{}15 sec | 0:35--0:50)
+Say aloud:
+Our research question asks how exits, acquisitions, and mergers reshaped concentration once common ownership is accounted for---and whether the market has narrowed into a durable asymmetric duopoly. We address this across four objectives: O1 quantifies structural concentration and ownership wedges, O2 measures exit absorption and CCI remedies, O3 evaluates entrant persistence, and O4 tests route-level duopoly and system resilience.
+
+---
+Viva Q\&A Cue: O1--O3 use national monthly DGCA traffic (Jan 2015--Jul 2026); O4 adds DGCA schedules on the 20 busiest airport pairs (Apr 2019--Sep 2026). Term paper §§1.2--1.4.}
 \end{frame}
 
-\begin{frame}{National concentration rose across the HHI measures}
-\figurewide{o1_national_hhi.pdf}{.60\textheight}
-\small
+\begin{frame}{Dataset used and unit of analysis}
+\footnotesize
+Dataset used and unit of analysis\par
+\smallskip\textbf{1. Dataset used}\par
 \begin{itemize}
-\item \textbf{HHI} adds squared market shares. \textbf{CR2} adds the two largest shares.
-\item We compare brands, ownership groups and an index that accounts for partial stakes.
+\item Primary official source: DGCA monthly scheduled domestic passenger traffic (Jan 2015--Jul 2026) --- \url{https://www.dgca.gov.in/digigov-portal/?baseLocale=en_US?page=259/4184/servicename}
+\item Pre-compiled raw download: Accessed via Kubicek (2026) scheduled GitHub export (carrier\_monthly.csv) --- \url{https://github.com/mkubicek/india-aviation-stats}
+\item Sample size: 26 airlines, 1,577 airline-months, and 138 market-months at the national level (April 2020 lockdown missing).
+\item Ownership stakes: Tata, partner, and minority stakes in Vistara and AirAsia India from company filings; no fare or cost data in this file.
 \end{itemize}
-\src{DGCA monthly traffic via Kubicek. Term paper Figure 4 and Appendix B.1.}
+\smallskip\textbf{2. Unit of analysis: the market-month}\par
+\begin{itemize}
+\item Group aggregation: Built by summing operating airline-months into controlling ownership groups each month.
+\item Groupings applied: Air India with Air India Express; Jet Airways with JetLite; Vistara and AirAsia India (AIX Connect) join the Air India Group from January 2022.
+\end{itemize}
+\note{Slide 4 \textperiodcentered{} Sowmya K (\textasciitilde{}15 sec | 0:50--1:05)
+Say aloud:
+For Dataset, we use DGCA monthly scheduled domestic passenger traffic across 26 airlines and 138 market-months, paired with company filings on Tata's pre-2022 stakes in Vistara and AirAsia India. Our unit of analysis is the market-month, aggregating operating airlines into controlling ownership groups from January 2022 onward.
+
+---
+Viva Q\&A Cue: Raw file carrier\_monthly.csv; Air India+AIX, Jet+JetLite, and Vistara/AirAsia join Air India Group from Jan 2022 (Table 22); no fare/cost data.}
+\end{frame}
+
+\begin{frame}{Data cleansing: keeping observed traffic intact}
+\footnotesize
+Data cleansing: keeping observed traffic intact\par
+Core principle: Drop only non-operating or out-of-scope rows; flag anomalies without overwriting reported DGCA passenger counts.\par
+\smallskip\textbf{Scope \& share closure}\par
+\begin{itemize}
+\item Scheduled domestic only: Excluded 1,773 out-of-scope rows (international/non-scheduled) and dropped 132 zero-passenger rows (airlines not flying).
+\item Consistent shares: Recomputed passenger shares directly from counts so every active month sums to 100\%.
+\end{itemize}
+\smallskip\textbf{Gap \& anomaly handling}\par
+\begin{itemize}
+\item Lockdown gap: April 2020 is left empty (nationwide aviation suspension) rather than imputed, yielding 138 observed market-months.
+\item Minor carrier jumps (outliers): 23 unexplained flags, all in carriers below 1\% market share; retained in the dataset---dropping them shifts Brand-HHI by \ensuremath{\leq}70.6 and Ownership-HHI/MHHI by \ensuremath{\leq}34.5 points.
+\end{itemize}
+\note{Slide 5 \textperiodcentered{} Sowmya K (\textasciitilde{}15 sec | 1:05--1:20)
+Say aloud:
+Data cleansing rule keeps observed passenger counts intact---we exclude non-scheduled and zero-passenger rows, and flagged anamolies without overwriting them. Data during covid duration isn't interpolated. Outliers and adhoc passenger share changes are retained.
+---
+Viva Q\&A Cue: 1,773 out-of-scope, 132 zero rows; 23 unexplained flags (<1\% share) shift Brand-HHI \ensuremath{\leq}70.6 and Own-HHI/MHHI \ensuremath{\leq}34.5 pts (Table 3, App. B.1.4).}
+\end{frame}
+
+\begin{frame}{O1.    Methodology: HHI, MHHI and interrupted time series}
+\footnotesize
+\scriptsize
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\textbf{1. Concentration measures}
+\begin{itemize}
+\item Brand-HHI \& Own-HHI: $\sum_i s_{it}^2$ vs. $\sum_g S_{gt}^2$ (0--10,000); effective firms $N_t=10{,}000/HHI_t$.
+\item CR2 (top-two share, \%): $s_{(1)}+s_{(2)}$; fringe $=100-CR2$.
+\item MHHI: $Own\text{-}HHI_t+\sum_j\sum_{k\ne j}\lambda_{jk}S_{jt}S_{kt}$, where
+\[
+\lambda_{jk}=\frac{\sum_i\gamma_{ij}\beta_{ik}}{\sum_i\gamma_{ij}\beta_{ij}}.
+\]
+\item Wedges \& benchmark: Grouping $=$ Own $-$ Brand; partial-ownership $=$ MHHI $-$ Own. HHI $>1{,}800$ = highly concentrated (DOJ/FTC, 2023); $\beta_{ik}$ = financial stake, $\gamma_{ik}$ = control share.
+\end{itemize}
+\end{column}
+\begin{column}{.49\textwidth}
+\textbf{2. Regression \& abrupt changes}
+\begin{itemize}
+\item Four events ($Post_{kt}$): Jet exit (May 2019), Tata acquisition (Jan 2022), Go First exit (Jun 2023), legal mergers (Dec 2024).
+\item Inference: $\gamma_k$ are estimated level shifts, not causal effects. H1 tests $\gamma_k>0$; H2 tests pre-2022 MHHI $>$ Own-HHI.
+\item Abrupt jumps: $M_t=0.6745[x_t-\operatorname{median}(x)]/MAD$; flag $|M_t|>3.5$ vs. windows D1--D7.
+\end{itemize}
+\end{column}
+\end{columns}
+\smallskip
+\textbf{3. Regression \& abrupt changes}
+\[
+Index_t=\alpha+\beta t+\sum_{k=1}^{4}\gamma_k Post_{kt}
++\delta COVID_t+\sum_{m=2}^{12}\mu_m M_{mt}+\varepsilon_t.
+\]
+\note{Slide 6 \textperiodcentered{} Sowmya K (\textasciitilde{}20 sec)
+Say aloud:
+Now deep diving into the objectives. For that, we compute Brand-HHI, Ownership-HHI, and MHHI alongside CR2. Ownership HHI is given by the sum of square of the group's total share of passengers while HHI gives the per airline squared value of passengers shares. We use a time-series regression to measure the permanent jump in concentration after each of the four events, while accounting for the steady monthly trend, COVID, and seasonal travel patterns across the year."
+---
+Viva Q\&A Cue: Post\_kt = 1 from event k onward; M\_mt sums m=2..12 to avoid dummy-variable trap (Jan = base); \ensuremath{\varepsilon}\_t is the residual error term.}
+\end{frame}
+
+\begin{frame}{O1 Period trajectory, robustness and limitations}
+\footnotesize
+O1 Period trajectory, robustness and limitations\par
+{\scriptsize
+\begin{tabularx}{\linewidth}{@{}Yrrrrrr@{}}
+\toprule
+\textbf{Period} & \textbf{Brand HHI} & \textbf{Own. HHI} & \textbf{MHHI} & \textbf{CR2 (\%)} & \textbf{Gap (pp)} & \textbf{Fringe (\%)} \\
+\midrule
+Pre-Jet exit (Jan 2015--Apr 2019) & 2,323.8 & 2,408.0 & 2,416.1 & 58.7 & 21.8 & 41.3 \\
+Jet exit to Tata (May 2019--Dec 2021) & 3,293.1 & 3,294.5 & 3,342.3 & 66.9 & 39.2 & 33.1 \\
+Tata to mergers (Jan 2022--Nov 2024) & 3,847.6 & 4,308.6 & 4,308.6 & 85.5 & 33.1 & 14.5 \\
+Post mergers (Dec 2024--Jul 2026) & 4,538.0 & 4,876.7 & 4,876.7 & 90.7 & 38.0 & 9.3 \\
+\bottomrule
+\end{tabularx}
+}
+\smallskip
+\begin{itemize}
+\item Oligopoly to asymmetric duopoly: Mean Own-HHI doubled (2,408 \ensuremath{\rightarrow} 4,877; 4.2 \ensuremath{\rightarrow} 2.1 equal-sized firms); fringe shrank 41.3\% \ensuremath{\rightarrow} 9.3\%.
+\item Regression \& stability: Four Own-HHI steps sum to 1,988 pts vs. 1,563 Brand-HHI
+\item Ownership adjustment \& limits: Partial-ownership wedge averaged 22.9 pts pre-2022. Only 20 months follow the mergers; without fares or costs, indices describe market structure, not pricing power.
+\end{itemize}
+\note{Slide 9 \textperiodcentered{} Sowmya K (\textasciitilde{}25 sec | 2:35--3:00)
+Say aloud:
+This table shows the HHI, ownership HHi and events corresponding to the sudden flagged values which summarize the structural shift: from pre-Jet exit to post-mergers, mean Ownership-HHI doubled from 2,408 to 4,877. The concentration ratio thus increased from 58.7\% to 90.7\% during the course of these four events. Gap with unit pp shows the difference between the largest and second largest groups's passenger shares which has grown over time. Fringe percent shows the combined passenger shares other than the top 2 which shrank from 41.3\% to 9.3\% - declined very much over time.
+
+---
+Viva Q\&A Cue: Table 21 (period means), Table 23 (robustness, all t \ensuremath{\geq} 2.2), §8 limitations (20 post-merger months, single COVID dummy).}
+\end{frame}
+
+\begin{frame}{O1 Interrupted time-series view of concentration}
+\footnotesize
+\scriptsize
+O1 Interrupted time-series view of concentration\par
+\figurewide{Index-over-months.png}{.52\textheight}
+Figure1: (a) fitted Ownership-HHI steps +312, +900, +640, +137 (COVID and seasonality netted out); (b) ownership CR2 steps +5.7, +17.9, +9.3, +1.4 pp; (c) Grouping Effect jumps at T2 and peaks near 600 pts in late 2024.\par
+\smallskip\textbf{Hypothesis1: Lasting event steps:}\par
+Each exit, acquisition, and merger produces a positive, lasting step in Ownership-HHI (no return to prior level).\par
+Supported for exits \& acquisition; weaker for mergers. Tata's acquisition adds +900 Own-HHI pts vs. +449 Brand-HHI; legal mergers add +137 Own-HHI once brands are already grouped.\par
+\note{Slide 7 \textperiodcentered{} Sowmya K (\textasciitilde{}28 sec | 1:40--2:08)
+Say aloud:
+Figure shows the full trajectory after COVID and seasonal variations are netted out. Ownership-HHI steps up permanently at all four events---+312, +900, +640, and +137 points. This answers the Hypothesis 1 which states each event produces ever lasting steps in the ownership HHI. Exits and acquisition show big step up in the ownership HHI. Tata's acquisition alone in 2022 added 900 points in ownership HHI which was previously 449 by brand. The panel b shows the top two groups cross 90\% market share. Panel c shows how much concentration is missed when we count airline brands separately. Before 2022, ownership effect is small but later, the grouping gap rises because the we count the Tata's airlines together. The hidden ownership gap surges at Tata's acquisition, peaking almost 600 points in late 2024.
+---
+Viva Q\&A Cue: Filled triangles = jump within 40 days of window end; D1 and D6 do not pass (Table 5). CR2 steps: +5.7, +17.9, +9.3, +1.4 pp (Table 23).}
+\end{frame}
+
+\begin{frame}{O1 Extra concentration points added by MHHI}
+\footnotesize
+O1 Extra concentration points added by MHHI\par
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}Y>{\centering\arraybackslash}p{.28\linewidth}>{\centering\arraybackslash}p{.26\linewidth}@{}}
+\toprule
+\textbf{Period} & \textbf{Average extra HHI pts (MHHI \ensuremath{-} Own)} & \textbf{Largest extra HHI pts} \\
+\midrule
+Jan 2015--Dec 2021 (Pre-acquisition) & 22.9 & 76.6 (Sep 2021) \\
+Jan 2022--Jul 2026 (Post-acquisition) & 0.0 & 0.0 \\
+\bottomrule
+\end{tabularx}
+}
+\smallskip
+Difference in Index Values = MHHI \ensuremath{-} Ownership-HHI (Tata's overlapping stakes in Vistara and AirAsia India). Even at its Sep 2021 peak (76.6 pts = 2.2\% of Own-HHI), partial ownership was small. From Jan 2022, both carriers are grouped inside Air India Group, so the partial-ownership wedge drops to zero and shifts into the Grouping Effect.\par
+\smallskip
+\smallskip\textbf{Hypothesis2: Partial-ownership wedge}\par
+MHHI exceeds Ownership-HHI before Jan 2022 (Tata's partial stakes), then vanishes once grouped.\par
+Panel (c): MHHI \ensuremath{-} Own averages 22.9 pts (0.8\%) before 2022, maximum 76.6 in Sep 2021 (2.2\%); zero from Jan 2022 under the grouping convention.\par
+Partially supported, small magnitude\par
+\note{Slide 9 (Table 6) \textperiodcentered{} Sowmya K (\textasciitilde{}12 sec)
+Say aloud:
+Table 6 isolates the partial-ownership wedge---MHHI minus Ownership-HHI. Before January 2022, Tata's overlapping stakes in Vistara and AirAsia India added an average of 22.9 points, peaking at 76.6 points in September 2021. From January 2022 onward, both carriers joined the Air India Group, so the extra partial-ownership term drops to zero. This answers the hypothesis 2 regarding partial-ownership wedge. Now over to Meena.
+
+---
+Viva Q\&A Cue: 76.6 pts = 2.2\% of Own-HHI; grouping effect (Own \ensuremath{-} Brand) captures common control from Jan 2022 onward.}
 \end{frame}
 
 \begin{frame}{O1 \enspace Concentration around four events}
