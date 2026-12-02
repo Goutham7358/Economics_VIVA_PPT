@@ -131,7 +131,7 @@ Overall, our findings suggest that entry, local route dominance and occasional p
 In Objective 4, we check whether IndiGo and Air India Group form an asymmetric duopoly nationally and on the busiest routes. We also ask how well the market could absorb a disruption at IndiGo, which is the leader with 67\% market share.
 
 Nationally, we group monthly passenger counts by ownership. Since passenger counts by airline aren't publicly available for each route, we use DGCA flight schedules. The Delhi to Pune example shows how we turn a timetable into a monthly flight share. To look at resilience, we add up the spare capacity of all airlines except IndiGo.
-\refnote{Submitted paper, Sections 1.3 and 3.3, Appendix B.4. Source links and formulas are on B7. The detailed data examples are on B6.}
+\refnote{Submitted paper, Sections 1.3 and 3.3, Appendix B.4. Source links and formulas are on B8. The detailed data examples are on B7.}
 
 \talk{18}{Goutham P}{H5: National concentration}
 For Objective 4, we have three hypotheses. The first one is H5. For H5, our focus period is December 2024 to July 2026. Each month, were IndiGo and Air India Group the top two nationally? Was their combined passenger share, or CR2, at least 80 percent? Was the gap over 20 percentage points? All three conditions held in all 20 months, so H5 is supported.
@@ -143,7 +143,7 @@ On the top 10 routes, Indigo and Air India were the top two in every case but ei
 For H6, we check whether ownership HHI was above 1,800 in more than half the airport-pair months we observed. An example of an airport-pair month is Delhi to Pune in June 2026.
 
 Graph A shows how many of the 20 busiest airport pairs we had data for each month. Graph B shows how often different HHI values came up. HHI was above 1,800 in 1,143 out of 1,150 observations, so H6 is supported.
-\refnote{Submitted paper, Section 3.4, Figure 3 and Table 15. The heat map on B11 shows changes across individual pairs.}
+\refnote{Submitted paper, Section 3.4, Figure 3 and Table 15. The heat map on B12 shows changes across individual pairs.}
 
 \talk{20}{Goutham P}{H7: Rivals' capacity buffer}
 The rivals' capacity buffer is their spare seat-kilometres as a percentage of IndiGo's passenger-kilometres. It gives us a rough idea of how much room other airlines had to help during an IndiGo disruption. Obviously, the rivals' capacity buffer is only an estimate, since another airline would still need a free seat on the right route, date and time to rebook a passenger.
@@ -205,17 +205,23 @@ For passengers, what matters is whether they have a reliable alternative on the 
 The table puts the outcomes together. H1 had stronger support around exits and the acquisition than the later mergers. H2 had partial support because the additional adjustment was small. H3 had partial support because IndiGo led passenger absorption both times while SpiceJet led capacity after Jet. H4, H5, H6 and H7 were supported in the paper's measures. O3 used the expectation that some entrants might establish a sustained national presence. Only two of the nine met the threshold and only Akasa was still operating independently at that scale in our study.
 \refnote{Submitted paper, Table 18 and Section 6.1.}
 
-\talk{B2}{Sweta Behera}{O3 · How long each entrant operated and how large it grew}
+\talk{B2}{Meena Chidambaram}{O2 · Every group's absorption and contribution to the HHI change}
+The table shows each group's change in passenger share and capacity share relative to the exiting airline's pre-exit share. The HHI columns show how much each group added to or subtracted from passenger concentration, in index points.
+
+After Jet, IndiGo added 473 HHI points, while Jet's exit subtracted 191. Once we include all the other changes, the net increase was 444. After Go First, IndiGo contributed 632 of the 690-point increase.
+\refnote{Submitted paper, Section 5.2 and Appendix B.2. The table rounds the group contributions.}
+
+\talk{B3}{Sweta Behera}{O3 · How long each entrant operated and how large it grew}
 Each bar is the period in which an entrant carried scheduled domestic passengers in the DGCA data, and colour shows the outcome at July 2026. Akasa held 4.24 percent at 12 months, against 1.97 percent for Vistara. Vistara merged on 12 November 2024. The traffic endpoints are not legal closure dates. For example, TruJet's legal closure was 11 May 2022. Airlines still flying in July 2026 are right-censored, so their final outcomes may change.
 \refnote{Submitted paper, Figure 5, Table 28 and Appendix B.3.1.}
 
-\talk{B3}{Sweta Behera}{O3 · Why local dominance was not enough}
+\talk{B4}{Sweta Behera}{O3 · Why local dominance was not enough}
 An airline must pay fixed costs such as aircraft leases even when seats are empty. Carrying more passengers on existing flights spreads these costs over more tickets, which lowers the fixed cost per passenger. However, a large share of a small route may still give too few passengers to sustain the airline. TruJet supplied all 60 Chennai to Salem flights on a route that carried only 3,281 passengers.
 
 Funding can sustain expansion despite losses, and accounting profit need not cover investors' opportunity cost of capital. Different airline ages and incomplete finances limit these comparisons. The results support Oliveira and Oliveira, who argue that entry alone does not ensure effective competition. We have no airline cost data, so this is an interpretation.
 \refnote{Submitted paper, Sections 6.1 and 6.3.3 and Appendix B.3.2.}
 
-\talk{B4}{Sweta Behera}{O3 · Data links, processing and formulas}
+\talk{B5}{Sweta Behera}{O3 · Data links, processing and formulas}
 The links go to the exact files used by the O3 code. National shares come from the same carrier CSV as the other objectives, filtered to scheduled domestic records with passengers. Route evidence comes from the 228 archived DGCA schedule PDFs, and the manifest lists the original URLs. Financial figures come from the financial records CSV, which cites ICRA, the Ministry of Civil Aviation and Rajya Sabha replies.
 
 For each airline, month zero is its first month with passengers. An entrant is meaningful if its share reaches one percent and persistent if it stays at or above one percent for 24 consecutive calendar months, and a missing month ends a run. For routes, we extract rows for every airline, infer station codes, remove duplicates, clip each row to its IATA season and count the dates on which the service operates. Both directions are pooled. The selected season is the latest before closure or merger, or the latest available. That gives 229 airline and airport-pair records.
@@ -223,7 +229,7 @@ For each airline, month zero is its first month with passengers. An entrant is m
 The formulas turn passengers into national shares, scheduled departures into season shares, and operating income and profit after tax into revenue growth and net margin. The route shares use scheduled flights, not passengers.
 \refnote{Submitted paper, Appendix B.3. The O3 README and the route notes document the station-code inference and the season rules.}
 
-\talk{B5}{Viva backup}{Data and supporting material}
+\talk{B6}{Viva backup}{Data and supporting material}
 Our national figures use DGCA monthly traffic through Kubicek's dataset. Our route figures use approved domestic flight schedules. For the entry study we also consulted company and Ministry financial records. The new policy material comes from statutory documents, parliamentary answers and orders from the aviation and competition authorities. The code and cleaned data are linked here. The technical appendix of the paper gives worked examples and definitions.
 \refnote{Submitted paper, Appendices A--C and references.}
 
@@ -231,17 +237,17 @@ Our national figures use DGCA monthly traffic through Kubicek's dataset. Our rou
 {\color{Teal}\large\textbf{Backup divider}\enspace Goutham P\par}
 \medskip
 {\color{Navy}\LARGE\textbf{O4 · Concentration and resilience}\par}
-\refnote{The worked examples follow on B6, the data links and formulas are on B7, and the route heat map is on B11.}
+\refnote{The worked examples follow on B7, the data links and formulas are on B8, and the route heat map is on B12.}
 
-\talk{B6}{Goutham P}{O4 · Raw records and processed data}
+\talk{B7}{Goutham P}{O4 · Raw records and processed data}
 In January 2015, the Air India and Air India Express rows keep their passenger counts. We give both rows the Air India Group label so we can add them together when we calculate the group's national share.
 
 For Akasa on Delhi to Pune, the timetable lists two flights in each direction per day. QP1809 has one row for Wednesdays and one for the other days. Together the two rows give one departure per day for that flight number. Across both directions, Akasa has 120 of the 1,430 scheduled flights in June 2026.
 
 For spare capacity, we subtract Akasa's passenger-kilometres from its available seat-kilometres. That gives Akasa 42.31 million spare seat-kilometres in December 2025. Adding up the same calculation for all IndiGo rivals gives 671.94 million spare seat-kilometres.
-\refnote{The raw records and processed CSVs are linked on the slide. Backup B7 gives the formulas.}
+\refnote{The raw records and processed CSVs are linked on the slide. Backup B8 gives the formulas.}
 
-\talk{B7}{Goutham P}{O4 · Data links, processing and formulas}
+\talk{B8}{Goutham P}{O4 · Data links, processing and formulas}
 The links go to the exact source files and the prepared CSVs used by the O4 code. The carrier CSV contains passengers, available seat kilometres and revenue passenger kilometres. The city-pair CSV determines the fixed 2025 route ranking. The schedule manifest lists the original URLs. We examined 228 archived PDFs, and 92 contributed departures to the retained route sample.
 
 For each route-month we compare arrivals and departures for each airline. The sum of the absolute differences divided by all departures has to be at most five percent. We also require at least ten usable pairs in a month. We exclude the documented TruJet-affected observations and leave missing data blank.
@@ -249,21 +255,21 @@ For each route-month we compare arrivals and departures for each airline. The su
 The first formula turns counts into ownership-group shares on a zero to 100 scale. The concentration formulas use those shares, ranked within the month or pair-month. The last formula adds spare seat kilometres across every airline except IndiGo and scales that total by IndiGo's passenger kilometres. The results link gives the hypothesis checks calculated from the prepared inputs.
 \refnote{Submitted paper, Appendices A.4 and B.4. A worked route example is Delhi to Pune in June 2026, with 1,430 scheduled flights and ownership HHI of 3,418.87.}
 
-\talk{B8}{Goutham P}{Indian fares and aircraft leasing rules over time}
+\talk{B9}{Goutham P}{Indian fares and aircraft leasing rules over time}
 India once required prior government approval for fare changes. Liberalisation in 1994 shifted most pricing to airlines, with some legacy airline controls continuing through 2001. Under the later Rule 135 framework, airlines generally set fares and DGCA retained oversight. Rule 192 in the new framework covers disclosure and gives the Centre power to act temporarily in extraordinary circumstances.
 
 The leasing reform addresses a separate issue. The Cape Town Convention and Aircraft Protocol set out rights for aircraft financiers. A designated lessor can use the deregistration and export authorisation process to recover an eligible aircraft. That process existed under the old rules. The 2025 Act gives the wider framework a statutory basis. More predictable recovery may reduce leasing risk. We have no measure of how much it changes airline costs.
 \refnote{Parliamentary report on fixing airfares, paragraphs 3--4. Aircraft Objects Act 2025. Bharatiya Vayuyan Niyam, Rules 44--45 and 192.}
 
-\talk{B9}{Goutham P}{Why India changed slot allocation in 2007}
+\talk{B10}{Goutham P}{Why India changed slot allocation in 2007}
 Before the change, AAI generally led seasonal coordination. The Delhi and Mumbai joint ventures had taken over airport operations. In 2007 they were given the allocation role in consultation with AAI, and the model later extended to Hyderabad and Bengaluru. At eight in the morning, an airline needs room on the runway, a stand and enough terminal capacity. The operator assessed the apron and terminal constraints, AAI advised on runway capacity, and DGCA approved the flight schedule. An airline also needs a compatible slot at the other end. This helps explain why applying to fly at a popular time is easier than getting the slot.
 \refnote{MoCA slot allocation guidelines, Section III.}
 
-\talk{B10}{Goutham P}{SpiceJet's fleet and financial strain}
+\talk{B11}{Goutham P}{SpiceJet's fleet and financial strain}
 CARE Ratings traces an early shock to the grounding of 13 Boeing 737 MAX aircraft in 2019. COVID then cut demand. The ratings report also discusses fuel costs, rupee depreciation and the cost of grounded aircraft. September 2026 DGCA data show that SpiceJet's domestic passenger share was down to 0.6 percent and that its cancellation rate exceeded the industry average. The November board filing concerns a proposed fundraise, subject to approvals. For our analysis, SpiceJet gained capacity share after Jet's exit, while its later experience shows how funding and aircraft availability can limit sustained competition.
 \refnote{CARE Ratings, 9 April 2026. DGCA September 2026 traffic data. SpiceJet's 18 November 2026 exchange filing. PTI reporting on the DGCA notice.}
 
-\talk{B11}{Goutham P}{How ownership HHI varied across airport pairs}
+\talk{B12}{Goutham P}{How ownership HHI varied across airport pairs}
 Each row is an airport pair with both directions pooled, and each column is a month. A coloured cell shows a calculated HHI from scheduled flight frequencies. Dark colours are lower values within the displayed colour scale. Missing cells are shown separately and are excluded from the calculations. This figure shows how concentration varies by pair and over time. The histogram in the paper answers a different question. It counts how often each concentration range appears when we pool the observations.
 \refnote{Submitted paper, Figures 3 and 7.}
 

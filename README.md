@@ -2,7 +2,7 @@
 
 **From Fragmentation to Duopoly** presents Team 8’s study of Indian domestic aviation from 2015 to 2026.
 
-- [Slides](main.tex) contains 26 main slides, eleven numbered backups and a presenter divider. Slides 17–20 cover O4. Goutham's backups contain the worked examples (B6), data links and formulas (B7), policy and airline context (B8–B10), and the route heat map (B11).
+- [Slides](main.tex) contains 26 main slides, twelve numbered backups and a presenter divider. Slides 17–20 cover O4. Goutham's backups contain the worked examples (B7), data links and formulas (B8), policy and airline context (B9–B11), and the route heat map (B12).
 - [Speaker notes](speaker_notes.tex) has one page per slide, in the same order. Read the **Say aloud** section and use the presenter references for questions.
 - [Figures](figures/) contains figures reused from the submitted term paper. Presenter references in the speaker notes identify supporting material in the paper.
 
